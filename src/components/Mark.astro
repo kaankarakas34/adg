@@ -1,0 +1,9 @@
+---
+interface Props { size?: number; title?: string }
+const { size = 34, title } = Astro.props;
+---
+<svg viewBox="0 0 32 32" width={size} height={size} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <rect width="32" height="32" rx="8.5" fill="#0A2540"/>
+  <path fill="#FFFFFF" d="M16 7.2C14.6 6.2 13 5.6 11.4 5.6 8.4 5.6 6.6 8 6.6 11.2c0 2.8 1.2 4.8 2 7.2.7 2.2.9 4.6 1.6 6.6.5 1.4 2.2 1.6 2.8.2.8-2 1.2-5.2 3-5.2s2.2 3.2 3 5.2c.6 1.4 2.3 1.2 2.8-.2.7-2 .9-4.4 1.6-6.6.8-2.4 2-4.4 2-7.2 0-3.2-1.8-5.6-4.8-5.6-1.6 0-3.2.6-4.6 1.6Z"/>
+  <path fill="#D62839" d="M16 9l.823 2.267 2.411.082-1.903 1.484.667 2.318L16 13.8l-1.998 1.351.667-2.318-1.903-1.484 2.411-.082Z"/>
+</svg>

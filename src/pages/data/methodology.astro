@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { METRICS } from '../../lib/states';
+import { breadcrumbLd, articleLd } from '../../lib/schema';
+const crumbs = [{ href: '/data/', label: 'Data Center' }, { href: '/data/methodology/', label: 'Methodology' }];
+const updated = new Date('2026-12-15');
+---
+<Base title="Data Center methodology and sources" description="How American Dental Guide compiles state oral health data from CDC: definitions, years, data notes and how to cite the dataset." jsonld={[breadcrumbLd(crumbs), articleLd({ title: 'Data Center methodology and sources', description: 'Definitions, sources and data notes for the American Dental Guide Data Center.', path: '/data/methodology/', published: updated, citations: METRICS.map((m) => ({ name: m.source, url: m.sourceUrl })) })]}>
+  <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
+    <header class="article-head" data-enter>
+      <Crumbs items={crumbs} />
+      <h1>Data Center methodology and sources</h1>
+      <p class="lede">Every number in the Data Center comes from a public US government dataset. We do not estimate, model or fill gaps.</p>
+      <div class="meta"><span>Last updated <time datetime={updated.toISOString()}>December 15, 2026</time></span></div>
+    </header>
+    <div class="prose">
+      <h2>Measures</h2>
+      {METRICS.map((m) => (
+        <>
+          <h3>{m.label}</h3>
+          <p><strong>Definition:</strong> {m.question}. <strong>Year:</strong> {m.year}. <strong>Source:</strong> <a href={m.sourceUrl} rel="noopener" target="_blank">{m.source}</a>.</p>
+        </>
+      ))}
+      <h2>How we use the data</h2>
+      <ul>
+        <li>Survey measures use CDC’s crude prevalence for the overall adult or child population of each state, without age adjustment, so they match the figures most often quoted.</li>
+        <li>Fluoridation is the share of people served by community water systems who receive fluoridated water, as reported by CDC for December 31, 2022.</li>
+        <li>Ranks run from 1 to 51 across the 50 states and the District of Columbia. Rank 1 is the best outcome: the highest rate for visits and fluoridation, the lowest rate for complete tooth loss.</li>
+        <li>Map colors split the 51 values into five equal-count groups for the selected measure.</li>
+      </ul>
+      <h2>Data notes</h2>
+      <ul>
+        <li><strong>Mississippi, adult dental visits.</strong> The 2022 value published in the CDC dataset for Mississippi is 9.4%, with a confidence interval of 8.2% to 10.7%. Every other state falls between 55.6% and 73.9%, and Mississippi’s 2020 value was 57.7%. We show the 2020 value, marked with its year, until CDC publishes a corrected figure.</li>
+        <li><strong>Utah and Florida, fluoridation.</strong> Both states passed laws in 2025 ending community water fluoridation. The 2022 figures describe practice before those laws.</li>
+        <li><strong>Child dental visits</strong> come from the National Survey of Children’s Health for 2020–2021 combined.</li>
+      </ul>
+      <h2>How to cite</h2>
+      <p>American Dental Guide, “US state oral health indicators,” Data Center, americandentalguide.com/data/, compiled from CDC U.S. Chronic Disease Indicators and CDC 2022 Water Fluoridation Statistics. Our compiled table is free to reuse under the Creative Commons Attribution 4.0 license. Please also cite the original CDC source.</p>
+      <h2>Downloads</h2>
+      <ul>
+        <li><a href="/data/states.csv">states.csv</a>, one row per state</li>
+        <li><a href="/data/states.json">states.json</a>, with US totals and source details</li>
+      </ul>
+    </div>
+  </article>
+</Base>

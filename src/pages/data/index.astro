@@ -1,0 +1,180 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import TileMap from '../../components/TileMap.astro';
+import Icon from '../../components/Icon.astro';
+import { METRICS, STATES, US, sorted, fmtPct } from '../../lib/states';
+import { breadcrumbLd, faqLd } from '../../lib/schema';
+import { SITE } from '../../lib/site';
+import { DATA_FAQS } from '../../lib/answers';
+
+const first = METRICS[0];
+const ranked = sorted(first.key);
+const crumbs = [{ href: '/data/', label: 'Data Center' }];
+const faqs = DATA_FAQS.filter((f) => !f.q.startsWith('What percentage') && !f.q.includes('lowest'));
+const dataset = {
+  '@type': 'Dataset',
+  '@id': `${SITE.url}/data/#dataset`,
+  name: 'US state oral health indicators',
+  description: 'State-level oral health indicators for the 50 US states and the District of Columbia: adult dental visits (2022), community water fluoridation (2022), complete tooth loss among adults 65+ (2022) and child dental visits (2020–2021), compiled from CDC public datasets.',
+  url: `${SITE.url}/data/`,
+  keywords: ['dental visits by state', 'water fluoridation by state', 'tooth loss', 'oral health', 'United States'],
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  creator: { '@id': `${SITE.url}/#organization` },
+  spatialCoverage: { '@type': 'Place', name: 'United States' },
+  temporalCoverage: '2020/2022',
+  variableMeasured: METRICS.map((m) => ({ '@type': 'PropertyValue', name: m.label, unitText: 'percent' })),
+  isBasedOn: [...new Set(METRICS.map((m) => m.sourceUrl))],
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE.url}/data/states.csv` },
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: `${SITE.url}/data/states.json` },
+  ],
+};
+const payload = { metrics: METRICS, us: US, states: STATES.map((s) => ({ state: s.state, abbr: s.abbr, slug: s.slug, adultDentalVisitPct: s.adultDentalVisitPct, adultDentalVisitYear: s.adultDentalVisitYear, fluoridationPct: s.fluoridationPct, allTeethLost65PlusPct: s.allTeethLost65PlusPct, childDentalVisitPct: s.childDentalVisitPct })) };
+---
+<Base title="US dental health data by state" description="Compare dental visits, water fluoridation and tooth loss across all 50 states and DC. Interactive map, rankings and free CSV download, built from CDC data." jsonld={[breadcrumbLd(crumbs), dataset, faqLd(faqs)]}>
+  <section class="wrap article-head" data-enter>
+    <Crumbs items={crumbs} />
+    <p class="eyebrow">Data Center</p>
+    <h1>US dental health data by state</h1>
+    <p class="lede">Four CDC oral health measures for all 50 states and the District of Columbia. Pick a measure to color the map and rank the states.</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="map-h" style="padding-bottom:clamp(40px,5vw,64px)">
+    <h2 id="map-h" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">State map and ranking</h2>
+    <div class="seg" role="group" aria-label="Choose a measure" style="margin-bottom:28px">
+      {METRICS.map((m, i) => <button type="button" data-metric-btn={m.key} aria-pressed={i === 0 ? 'true' : 'false'}>{m.short}</button>)}
+    </div>
+    <div class="split" style="align-items:start">
+      <div style="display:grid;gap:16px">
+        <p style="font-weight:680;font-size:1.15rem" data-metric-label>{first.label}, {first.year}</p>
+        <TileMap metricKey={first.key} id="dc-map" />
+        <p class="map-caption">US: <strong data-us-value>{fmtPct(US[first.key])}</strong>. Source: <a class="link" data-source-link href={first.sourceUrl} rel="noopener" target="_blank" data-source-name>{first.source}</a>.</p>
+      </div>
+      <div class="card" style="padding:22px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+          <h3>State ranking</h3>
+          <span class="muted" style="font-size:0.88rem" data-rank-note>{first.higherIsBetter ? 'Highest first' : 'Lowest first'}</span>
+        </div>
+        <ol class="rank-list" data-rank-list style="max-height:560px;overflow:auto;padding-right:4px">
+          {ranked.map((s, i) => (
+            <li><a href={`/data/states/${s.slug}/`}><span class="rk">{i + 1}</span><span>{s.state}</span><span class="val">{fmtPct(s[first.key] as number)}</span></a></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight section-surface" aria-labelledby="table-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="table-h">All states in one table</h2>
+          <p class="muted">Select a column heading to sort. Values are percentages.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-secondary btn-sm" href="/data/states.csv" download><Icon name="download" /> Download CSV</a>
+          <a class="btn btn-secondary btn-sm" href="/data/states.json">JSON</a>
+        </div>
+      </div>
+      <div class="table-wrap" style="max-height:70vh">
+        <table data-sort-table>
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Oral health indicators by state</caption>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-sort="state" aria-pressed="false">State</button></th>
+              {METRICS.map((m) => <th scope="col" class="n"><button type="button" data-sort={m.key} aria-pressed="false">{m.short} <span class="muted">({m.year})</span></button></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {STATES.map((s) => (
+              <tr>
+                <th scope="row" style="background:none;position:static;font-weight:620;color:var(--navy);font-size:0.95rem" data-v={s.state}><a class="link" href={`/data/states/${s.slug}/`}>{s.state}</a></th>
+                {METRICS.map((m) => <td class="n" data-v={s[m.key]}>{fmtPct(s[m.key] as number)}{m.key === 'adultDentalVisitPct' && s.adultDentalVisitYear !== 2022 && <sup title={`${s.adultDentalVisitYear} value`}>*</sup>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" style="position:static">United States</th>
+              {METRICS.map((m) => <td class="n"><strong>{fmtPct(US[m.key])}</strong></td>)}
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="muted" style="font-size:0.9rem;margin-top:14px">* Mississippi’s published 2022 adult dental visit value (9.4%) is far outside every other state and its own 2020 value, so we show its 2020 figure. See <a class="link" href="/data/methodology/">methodology and sources</a>.</p>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="faq-h">
+    <div class="narrow">
+      <h2 id="faq-h" style="margin-bottom:22px">Data Center questions</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p class="a">{f.a}</p></details>)}
+      </div>
+      <p style="margin-top:28px"><a class="btn btn-secondary" href="/data/methodology/">Read the methodology <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <script type="application/json" id="dc-data" set:html={JSON.stringify(payload)} />
+  <script>
+    type M = { key: string; label: string; short: string; year: string; higherIsBetter: boolean; source: string; sourceUrl: string };
+    const data = JSON.parse(document.getElementById('dc-data')!.textContent!) as { metrics: M[]; us: Record<string, number>; states: Record<string, any>[] };
+    const pct = (v: number) => `${v.toFixed(1)}%`;
+    const map = document.getElementById('dc-map')!;
+    const list = document.querySelector<HTMLOListElement>('[data-rank-list]')!;
+
+    function setMetric(key: string, push = true) {
+      const m = data.metrics.find((x) => x.key === key) ?? data.metrics[0];
+      document.querySelectorAll<HTMLButtonElement>('[data-metric-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metricBtn === m.key)));
+      const vals = data.states.map((s) => s[m.key] as number).sort((a, b) => a - b);
+      const cuts = [1, 2, 3, 4].map((i) => vals[Math.floor((vals.length * i) / 5)]);
+      const shade = (v: number) => { const q = cuts.filter((c) => v >= c).length; return m.higherIsBetter ? q : 4 - q; };
+      for (const s of data.states) {
+        const t = map.querySelector<HTMLAnchorElement>(`[data-abbr="${s.abbr}"]`);
+        if (!t) continue;
+        const v = s[m.key] as number;
+        t.dataset.q = String(shade(v));
+        t.title = `${s.state}: ${pct(v)}`;
+        t.setAttribute('aria-label', `${s.state}: ${pct(v)}`);
+        const small = t.querySelector('small');
+        if (small) small.textContent = v.toFixed(0);
+      }
+      const ranked = [...data.states].sort((a, b) => (m.higherIsBetter ? b[m.key] - a[m.key] : a[m.key] - b[m.key]));
+      list.innerHTML = ranked.map((s, i) => `<li><a href="/data/states/${s.slug}/"><span class="rk">${i + 1}</span><span>${s.state}</span><span class="val">${pct(s[m.key])}</span></a></li>`).join('');
+      document.querySelector('[data-rank-note]')!.textContent = m.higherIsBetter ? 'Highest first' : 'Lowest first';
+      document.querySelector('[data-metric-label]')!.textContent = `${m.label}, ${m.year}`;
+      document.querySelector('[data-us-value]')!.textContent = pct(data.us[m.key]);
+      const src = document.querySelector<HTMLAnchorElement>('[data-source-link]')!;
+      src.href = m.sourceUrl; src.textContent = m.source;
+      const lbl = map.querySelector('[data-map-label]'); if (lbl) lbl.textContent = m.short;
+      const yr = map.querySelector('[data-map-year]'); if (yr) yr.textContent = m.year;
+      const ramp = map.querySelector('.legend');
+      if (ramp) { const sp = ramp.querySelectorAll(':scope > span'); sp[0].textContent = m.higherIsBetter ? 'Lower' : 'Higher'; sp[2].textContent = m.higherIsBetter ? 'Higher' : 'Lower'; }
+      if (push) { const u = new URL(location.href); u.searchParams.set('metric', m.key); history.replaceState(null, '', u); }
+    }
+    document.querySelectorAll<HTMLButtonElement>('[data-metric-btn]').forEach((b) => b.addEventListener('click', () => setMetric(b.dataset.metricBtn!)));
+    const q = new URLSearchParams(location.search).get('metric');
+    if (q) setMetric(q, false);
+
+    // sortable table
+    const table = document.querySelector<HTMLTableElement>('[data-sort-table]')!;
+    const tbody = table.tBodies[0];
+    table.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((btn, col) => {
+      btn.addEventListener('click', () => {
+        const dir = btn.dataset.dir === 'desc' ? 'asc' : 'desc';
+        table.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) => { b.removeAttribute('data-dir'); b.setAttribute('aria-pressed', 'false'); });
+        btn.dataset.dir = dir; btn.setAttribute('aria-pressed', 'true');
+        const rows = [...tbody.rows];
+        const isText = col === 0;
+        rows.sort((a, b) => {
+          const av = a.cells[col].dataset.v!, bv = b.cells[col].dataset.v!;
+          const c = isText ? av.localeCompare(bv) : parseFloat(av) - parseFloat(bv);
+          return dir === 'asc' ? c : -c;
+        });
+        rows.forEach((r) => tbody.appendChild(r));
+      });
+    });
+  </script>
+</Base>

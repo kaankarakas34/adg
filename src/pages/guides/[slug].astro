@@ -1,0 +1,27 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guides, minutes, type Guide } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await guides();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props as { entry: Guide; all: Guide[] };
+const { Content } = await render(entry);
+const d = entry.data;
+const related = all.filter((g) => g.id !== entry.id).sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category)).slice(0, 3);
+---
+<Article kind="guide" title={d.title} description={d.description} path={`/guides/${entry.id}/`} label={d.category}
+  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} sources={d.sources} minutes={minutes(entry.body)}>
+  <Content />
+  <section slot="after" class="section-tight section-surface" aria-labelledby="rel-h">
+    <div class="wrap">
+      <h2 id="rel-h" style="margin-bottom:28px">Related guides</h2>
+      <div class="grid-3">
+        {related.map((g) => <GuideCard href={`/guides/${g.id}/`} title={g.data.title} description={g.data.description} tag={g.data.category} />)}
+      </div>
+    </div>
+  </section>
+</Article>

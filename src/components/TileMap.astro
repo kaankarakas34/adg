@@ -1,0 +1,30 @@
+---
+import { STATES, GRID, metric, shadeFor, fmtPct, type MetricKey } from '../lib/states';
+interface Props { metricKey: MetricKey; id?: string; showValues?: boolean; caption?: boolean }
+const { metricKey, id = 'tilemap', showValues = true, caption = true } = Astro.props;
+const m = metric(metricKey);
+const shade = shadeFor(metricKey);
+---
+<figure class="tilemap" id={id} data-metric={metricKey} style="margin:0">
+  <div class="tilemap-grid" role="list" aria-label={`${m.label}, ${m.year}, by state`}>
+    {STATES.map((s) => {
+      const [r, c] = GRID[s.abbr];
+      const v = s[metricKey] as number;
+      return (
+        <a role="listitem" class="tile" href={`/data/states/${s.slug}/`} data-abbr={s.abbr}
+           data-q={shade(v)} style={`grid-row:${r + 1};grid-column:${c + 1}`}
+           title={`${s.state}: ${fmtPct(v)}`} aria-label={`${s.state}: ${fmtPct(v)}`}>
+          {s.abbr}{showValues && <small>{v.toFixed(0)}</small>}
+        </a>
+      );
+    })}
+  </div>
+  {caption && (
+    <figcaption class="legend">
+      <span>{m.higherIsBetter ? 'Lower' : 'Higher'}</span>
+      <span class="legend-ramp" aria-hidden="true"><i style="background:var(--d0)"></i><i style="background:var(--d1)"></i><i style="background:var(--d2)"></i><i style="background:var(--d3)"></i><i style="background:var(--d4)"></i></span>
+      <span>{m.higherIsBetter ? 'Higher' : 'Lower'}</span>
+      <span class="map-title">· <span data-map-label>{m.short}</span>, <span data-map-year>{m.year}</span>, percent</span>
+    </figcaption>
+  )}
+</figure>

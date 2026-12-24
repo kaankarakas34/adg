@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+const crumbs = [{ href: '/privacy/', label: 'Privacy' }];
+---
+<Base title="Privacy policy" description="American Dental Guide does not ask you to create an account and does not collect personal health information.">
+  <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
+    <header class="article-head" data-enter>
+      <Crumbs items={crumbs} />
+      <h1>Privacy policy</h1>
+      <p class="lede">You can use the whole site without an account.</p>
+    </header>
+    <div class="prose">
+      <p>American Dental Guide does not ask for, collect or store personal health information. The site sets no advertising cookies. Our hosting provider may keep standard server logs, such as IP address and pages requested, for security and reliability.</p>
+      <p>If you email us, we use your message only to reply. Questions about this policy can go to the <a href="mailto:editors@americandentalguide.example">editors</a>.</p>
+    </div>
+  </article>
+</Base>

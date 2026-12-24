@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { breadcrumbLd } from '../lib/schema';
+const crumbs = [{ href: '/about/', label: 'About' }];
+const aboutLd = { '@type': 'AboutPage', name: 'About American Dental Guide', url: 'https://americandentalguide.com/about/', about: { '@id': 'https://americandentalguide.com/#organization' } };
+---
+<Base title="About American Dental Guide" description="American Dental Guide publishes state-by-state oral health data from CDC for people in the United States." jsonld={[breadcrumbLd(crumbs), aboutLd]}>
+  <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
+    <header class="article-head" data-enter>
+      <Crumbs items={crumbs} />
+      <h1>About American Dental Guide</h1>
+      <p class="lede">A data portal for dental health in the United States, made for patients and families.</p>
+    </header>
+    <div class="prose">
+      <h2>What we publish</h2>
+      <ul>
+        <li><strong>The Data Center,</strong> which maps and ranks CDC oral health measures for all 50 states and the District of Columbia, with free downloads.</li>
+        <li><strong>State profiles</strong> that compare each state with the US figure and answer common questions about its data.</li>
+      </ul>
+      <h2>Who it is for</h2>
+      <p>Anyone in the United States looking for state figures on dental health: residents, parents, caregivers, students and reporters. All content is in English and covers the United States only.</p>
+      <h2>How we work</h2>
+      <p>We take figures from CDC public datasets and show them as published, with the source and year on every page. Read the full <a href="/editorial-policy/">editorial policy</a>.</p>
+      <h2>Medical disclaimer</h2>
+      <p>American Dental Guide provides general information. It does not replace advice from a dentist or doctor who knows your situation. In an emergency, call 911.</p>
+      <h2>Contact</h2>
+      <p>To report an error, <a href="mailto:editors@americandentalguide.example">email the editors</a>.</p>
+    </div>
+  </article>
+</Base>

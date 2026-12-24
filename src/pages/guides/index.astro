@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { guides } from '../../lib/content';
+import { GUIDE_CATEGORIES } from '../../lib/site';
+import { breadcrumbLd } from '../../lib/schema';
+const all = await guides();
+const icons = { 'Insurance and costs': 'shield', 'Finding care': 'search', Prevention: 'drop', Treatments: 'tooth', Emergencies: 'alert' } as const;
+const crumbs = [{ href: '/guides/', label: 'Guides' }];
+const itemList = { '@type': 'ItemList', name: 'Dental care guides', itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://americandentalguide.com/guides/${g.id}/`, name: g.data.title })) };
+---
+<Base title="Dental care guides for Americans" description="Dental care guides for people in the United States, with sources and update dates." jsonld={all.length ? [breadcrumbLd(crumbs), itemList] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
+  <section class="wrap article-head" data-enter>
+    <Crumbs items={crumbs} />
+    <h1>Dental care guides for Americans</h1>
+    <p class="lede">{all.length ? 'Coverage, care and prevention in the United States. Each guide lists its sources and the date it was last updated.' : 'We have not published any guides yet. State dental health data is ready to use now.'}</p>
+    {all.length === 0 && <div class="hero-actions"><a class="btn btn-primary" href="/data/">Open the Data Center</a><a class="btn btn-secondary" href="/data/states/">Find your state</a></div>}
+    {all.length > 0 && <div class="pill-list" style="margin-top:8px">
+      {GUIDE_CATEGORIES.filter((c) => all.some((g) => g.data.category === c)).map((c) => <a class="pill" href={`#${c.toLowerCase().replace(/\s+/g, '-')}`}>{c}</a>)}
+    </div>}
+  </section>
+  {GUIDE_CATEGORIES.map((c) => {
+    const list = all.filter((g) => g.data.category === c);
+    return list.length > 0 && (
+      <section class="wrap" id={c.toLowerCase().replace(/\s+/g, '-')} style="padding-block:clamp(28px,4vw,48px)" aria-labelledby={`h-${c.length}${list.length}`}>
+        <h2 id={`h-${c.length}${list.length}`} style="font-size:1.6rem;margin-bottom:22px">{c}</h2>
+        <div class="grid-3">
+          {list.map((g) => <GuideCard href={`/guides/${g.id}/`} title={g.data.title} description={g.data.description} tag={c} image={g.data.image} imageAlt={g.data.imageAlt} icon={icons[c]} />)}
+        </div>
+      </section>
+    );
+  })}
+  <div style="height:clamp(48px,6vw,88px)"></div>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import AskBox from '../components/AskBox.astro';
+const crumbs = [{ href: '/ask/', label: 'Ask a question' }];
+---
+<Base title="Ask about dental health data" description="Ask a question about dental visits, water fluoridation or tooth loss in any US state and get an answer from CDC data." noindex>
+  <section class="narrow article-head" style="padding-bottom:clamp(64px,8vw,120px);min-height:70vh" data-enter>
+    <Crumbs items={crumbs} />
+    <h1>Ask about dental health in your state</h1>
+    <p class="lede">Answers come from CDC data for every state. Each answer links to the page it comes from.</p>
+    <AskBox examples={['How many adults in Ohio see a dentist?', 'How many children see a dentist in Utah?', 'Which state has the most tooth loss?']} />
+    <p class="muted" style="font-size:0.9rem">General information only, not dental or medical advice. In an emergency, call 911.</p>
+  </section>
+</Base>

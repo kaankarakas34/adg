@@ -1,0 +1,51 @@
+---
+import Mark from './Mark.astro';
+import { guides, posts } from '../lib/content';
+const topGuides = (await guides()).slice(0, 4);
+const hasPosts = (await posts()).length > 0;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="American Dental Guide, home">
+          <Mark />
+          <span class="brand-word">American Dental Guide</span>
+        </a>
+        <p>State-by-state oral health data for people in the United States.</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <ul>
+          {topGuides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/ask/">Ask a question</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Data Center</h2>
+        <ul>
+          <li><a href="/data/">State rankings</a></li>
+          <li><a href="/data/states/">All 51 state profiles</a></li>
+          <li><a href="/data/methodology/">Methodology and sources</a></li>
+          <li><a href="/data/states.csv">Download CSV</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/editorial-policy/">Editorial policy</a></li>
+          {hasPosts && <li><a href="/rss.xml">RSS feed</a></li>}
+          <li><a href="/privacy/">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>© {year} American Dental Guide. For general information only, not medical or dental advice. In a dental emergency with swelling that affects breathing or swallowing, call 911.</p>
+      <p><a href="/credits/">Photographs via Wikimedia Commons</a></p>
+    </div>
+  </div>
+</footer>

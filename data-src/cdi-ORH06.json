@@ -1,0 +1,220 @@
+[{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"AGEADJPREV","datavalue":"60.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"CRDPREV","datavalue":"61.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"AGEADJPREV","datavalue":"57.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"AGEADJPREV","datavalue":"72.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"CRDPREV","datavalue":"65.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"AGEADJPREV","datavalue":"67.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"CRDPREV","datavalue":"67.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"CRDPREV","datavalue":"66.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"AGEADJPREV","datavalue":"69.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"AGEADJPREV","datavalue":"67.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"AGEADJPREV","datavalue":"68.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"AGEADJPREV","datavalue":"74.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"CRDPREV","datavalue":"58.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"AGEADJPREV","datavalue":"56.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"AGEADJPREV","datavalue":"53.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"AGEADJPREV","datavalue":"64.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"CRDPREV","datavalue":"74.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"CRDPREV","datavalue":"63.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"CRDPREV","datavalue":"68.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"AGEADJPREV","datavalue":"68.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"CRDPREV","datavalue":"63.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"CRDPREV","datavalue":"69.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"AGEADJPREV","datavalue":"60.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"AGEADJPREV","datavalue":"63.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"AGEADJPREV","datavalue":"61.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"CRDPREV","datavalue":"68.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"CRDPREV","datavalue":"57.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"CRDPREV","datavalue":"55.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"AGEADJPREV","datavalue":"71.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"CRDPREV","datavalue":"66.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"CRDPREV","datavalue":"57.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"AGEADJPREV","datavalue":"67.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"CRDPREV","datavalue":"59.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"AGEADJPREV","datavalue":"68.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"CRDPREV","datavalue":"65.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"CRDPREV","datavalue":"67.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"CRDPREV","datavalue":"68.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"CRDPREV","datavalue":"67.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"CRDPREV","datavalue":"57.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"CRDPREV","datavalue":"61.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"AGEADJPREV","datavalue":"73.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"CRDPREV","datavalue":"67.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"CRDPREV","datavalue":"68.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"CRDPREV","datavalue":"61.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"AGEADJPREV","datavalue":"66.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"CRDPREV","datavalue":"64.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"AGEADJPREV","datavalue":"63.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"CRDPREV","datavalue":"61.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"AGEADJPREV","datavalue":"59.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"AGEADJPREV","datavalue":"65.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"AGEADJPREV","datavalue":"67.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"CRDPREV","datavalue":"69.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"CRDPREV","datavalue":"63.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"CRDPREV","datavalue":"66.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"AGEADJPREV","datavalue":"68.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"CRDPREV","datavalue":"66.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"CRDPREV","datavalue":"65.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"AGEADJPREV","datavalue":"57.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"CRDPREV","datavalue":"66.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"AGEADJPREV","datavalue":"63.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"CRDPREV","datavalue":"66.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"AGEADJPREV","datavalue":"67.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"AGEADJPREV","datavalue":"69.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"AGEADJPREV","datavalue":"66.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"AGEADJPREV","datavalue":"68.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"CRDPREV","datavaluefootnote":"No data available"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"CRDPREV","datavalue":"65.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"AGEADJPREV","datavalue":"71.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"CRDPREV","datavalue":"69.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"CRDPREV","datavalue":"63.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"CRDPREV","datavalue":"73.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"CRDPREV","datavalue":"60.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"AGEADJPREV","datavalue":"63.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"CRDPREV","datavalue":"63.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"CRDPREV","datavalue":"66.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"AGEADJPREV","datavalue":"67.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"CRDPREV","datavalue":"61.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"AGEADJPREV","datavalue":"65.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"CRDPREV","datavalue":"70.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"AGEADJPREV","datavalue":"58.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"CRDPREV","datavalue":"63.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"AGEADJPREV","datavalue":"60.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"CRDPREV","datavalue":"68.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"CRDPREV","datavalue":"73.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"AGEADJPREV","datavalue":"68.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"CRDPREV","datavalue":"60.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"AGEADJPREV","datavalue":"64.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"AGEADJPREV","datavalue":"60.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"AGEADJPREV","datavalue":"63.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"CRDPREV","datavalue":"59.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"AGEADJPREV","datavalue":"63.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"AGEADJPREV","datavalue":"62.6"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"CRDPREV","datavalue":"61.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"AGEADJPREV","datavalue":"64.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"AGEADJPREV","datavalue":"59.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"AGEADJPREV","datavalue":"67.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"AGEADJPREV","datavalue":"62.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"CRDPREV","datavalue":"68.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"AGEADJPREV","datavalue":"69.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"CRDPREV","datavalue":"68.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"CRDPREV","datavalue":"64.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"CRDPREV","datavalue":"66.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"CRDPREV","datavalue":"57.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"CRDPREV","datavalue":"74.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"CRDPREV","datavalue":"66.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"AGEADJPREV","datavalue":"73.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"AGEADJPREV","datavalue":"67.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"AGEADJPREV","datavalue":"65.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"CRDPREV","datavalue":"58.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"AGEADJPREV","datavalue":"67.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"AGEADJPREV","datavalue":"73.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"AGEADJPREV","datavalue":"62.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"CRDPREV","datavalue":"68.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"AGEADJPREV","datavalue":"69.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"AGEADJPREV","datavalue":"68.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"CRDPREV","datavalue":"73.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"AGEADJPREV","datavalue":"66.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"AGEADJPREV","datavalue":"58.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"CRDPREV","datavalue":"70.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"AGEADJPREV","datavalue":"9.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"AGEADJPREV","datavalue":"55.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"CRDPREV","datavalue":"66.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"AGEADJPREV","datavalue":"63.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"CRDPREV","datavalue":"69.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"AGEADJPREV","datavalue":"66.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"AGEADJPREV","datavalue":"67.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"CRDPREV","datavalue":"61.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"CRDPREV","datavalue":"60.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"CRDPREV","datavalue":"56.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"CRDPREV","datavalue":"73.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"CRDPREV","datavalue":"58.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"AGEADJPREV","datavalue":"61.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"CRDPREV","datavalue":"63.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"AGEADJPREV","datavalue":"65.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"AGEADJPREV","datavalue":"57.6"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"AGEADJPREV","datavalue":"68.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"CRDPREV","datavalue":"68.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"CRDPREV","datavalue":"68.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"AGEADJPREV","datavalue":"57.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"AGEADJPREV","datavalue":"63.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"AGEADJPREV","datavalue":"57.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"CRDPREV","datavalue":"56.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"AGEADJPREV","datavalue":"65.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"AGEADJPREV","datavalue":"62.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"AGEADJPREV","datavalue":"67.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"AGEADJPREV","datavalue":"67.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"AGEADJPREV","datavalue":"65.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"AGEADJPREV","datavalue":"63.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"CRDPREV","datavalue":"60.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"CRDPREV","datavalue":"71.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"AGEADJPREV","datavalue":"60.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"CRDPREV","datavalue":"59.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"AGEADJPREV","datavalue":"59.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"CRDPREV","datavalue":"68.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"AGEADJPREV","datavalue":"65.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"AGEADJPREV","datavalue":"65.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"CRDPREV","datavalue":"64.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"AGEADJPREV","datavalue":"60.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"CRDPREV","datavalue":"60.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"AGEADJPREV","datavalue":"67.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"AGEADJPREV","datavalue":"60.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"AGEADJPREV","datavalue":"63.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"CRDPREV","datavalue":"54.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"AGEADJPREV","datavalue":"67.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"CRDPREV","datavalue":"67.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"AGEADJPREV","datavalue":"67.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"AGEADJPREV","datavalue":"61.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"AGEADJPREV","datavalue":"70.8"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"CRDPREV","datavalue":"67.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"AGEADJPREV","datavalue":"67.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"AGEADJPREV","datavalue":"59.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"AGEADJPREV","datavalue":"66.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"CRDPREV","datavalue":"64.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"CRDPREV","datavalue":"65.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"CRDPREV","datavalue":"59.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"CRDPREV","datavalue":"57.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"AGEADJPREV","datavalue":"69.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"CRDPREV","datavalue":"57.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"AGEADJPREV","datavalue":"59.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"AGEADJPREV","datavalue":"72.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"CRDPREV","datavalue":"64.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"CRDPREV","datavalue":"56.3"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"AGEADJPREV","datavalue":"69.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"CRDPREV","datavalue":"69.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"CRDPREV","datavalue":"64.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"CRDPREV","datavalue":"71.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"AGEADJPREV","datavalue":"63.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"AGEADJPREV","datavalue":"65.2"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"AGEADJPREV","datavaluefootnote":"No data available"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"AGEADJPREV","datavalue":"57.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"AGEADJPREV","datavalue":"65.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"AGEADJPREV","datavalue":"57.6"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"CRDPREV","datavalue":"59.1"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"CRDPREV","datavalue":"9.4"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"CRDPREV","datavalue":"70.0"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"AGEADJPREV","datavalue":"66.7"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"CRDPREV","datavalue":"68.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"AGEADJPREV","datavalue":"60.9"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"CRDPREV","datavalue":"62.5"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"AGEADJPREV","datavalue":"58.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"AGEADJPREV","datavalue":"58.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"CRDPREV","datavalue":"67.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"AGEADJPREV","datavalue":"59.9"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"CRDPREV","datavalue":"66.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"CRDPREV","datavalue":"69.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"CRDPREV","datavalue":"69.6"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"CRDPREV","datavalue":"68.1"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"CRDPREV","datavalue":"71.8"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"CRDPREV","datavalue":"65.2"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"CRDPREV","datavalue":"68.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"CRDPREV","datavalue":"73.0"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"AGEADJPREV","datavalue":"72.5"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"CRDPREV","datavalue":"64.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"CRDPREV","datavalue":"64.6"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"CRDPREV","datavalue":"69.6"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"AGEADJPREV","datavalue":"70.4"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"CRDPREV","datavalue":"60.3"}
+,{"questionid":"ORH06","yearstart":"2022","yearend":"2022","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"CRDPREV","datavalue":"62.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"AGEADJPREV","datavalue":"68.7"}
+,{"questionid":"ORH06","yearstart":"2020","yearend":"2020","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"AGEADJPREV","datavalue":"60.5"}]

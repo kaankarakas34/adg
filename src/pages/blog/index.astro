@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { posts } from '../../lib/content';
+import { fmtDate } from '../../lib/site';
+import { breadcrumbLd } from '../../lib/schema';
+const all = await posts();
+const crumbs = [{ href: '/blog/', label: 'Blog' }];
+const blogLd = { '@type': 'Blog', name: 'American Dental Guide Blog', url: 'https://americandentalguide.com/blog/', blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `https://americandentalguide.com/blog/${p.id}/`, datePublished: p.data.published.toISOString() })) };
+---
+<Base title="Dental health news and data stories" description="Articles on US dental health data, coverage and costs from the American Dental Guide editorial team, built on CDC and federal sources." jsonld={all.length ? [breadcrumbLd(crumbs), blogLd] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
+  <section class="wrap article-head" data-enter>
+    <Crumbs items={crumbs} />
+    <h1>Dental health news and data stories</h1>
+    <p class="lede">{all.length ? 'What the latest federal data say about dental care in each state, and practical articles on costs and coverage.' : 'We have not published any articles yet. State dental health data is ready to use now.'}</p>
+    {all.length === 0 && <div class="hero-actions"><a class="btn btn-primary" href="/data/">Open the Data Center</a><a class="btn btn-secondary" href="/data/states/">Find your state</a></div>}
+  </section>
+  {all.length === 0 && <div style="height:clamp(64px,10vw,160px)"></div>}
+  {all.length > 0 && <section class="wrap" style="padding-bottom:clamp(64px,8vw,104px)" aria-label="Articles">
+    <div class="grid-2">
+      {all.map((p) => (
+        p.data.image ? (
+          <a class="card card-photo" href={`/blog/${p.id}/`}>
+            <div class="ph"><img src={p.data.image} alt={p.data.imageAlt ?? ''} width="960" height="600" loading="lazy" data-source="stand-in" /></div>
+            <div class="body">
+              <span class="tag">{p.data.topic} · <time datetime={p.data.published.toISOString()}>{fmtDate(p.data.published)}</time></span>
+              <h2 style="font-size:1.35rem">{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <span class="go">Read the article <Icon name="arrow" /></span>
+            </div>
+          </a>
+        ) : (
+          <a class="card" href={`/blog/${p.id}/`}>
+            <span class="icon-badge"><Icon name="dollar" /></span>
+            <span class="tag">{p.data.topic} · <time datetime={p.data.published.toISOString()}>{fmtDate(p.data.published)}</time></span>
+            <h2 style="font-size:1.35rem">{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            <span class="go">Read the article <Icon name="arrow" /></span>
+          </a>
+        )
+      ))}
+    </div>
+  </section>}
+</Base>

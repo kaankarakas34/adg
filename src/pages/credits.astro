@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import credits from '../data/photo-credits.json';
+const crumbs = [{ href: '/credits/', label: 'Photo credits' }];
+---
+<Base title="Photo credits" description="Credits and licenses for the photographs used on American Dental Guide.">
+  <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
+    <header class="article-head" data-enter>
+      <Crumbs items={crumbs} />
+      <h1>Photo credits</h1>
+      <p class="lede">Photographs on this site and their licenses.</p>
+    </header>
+    <ul class="check-list">
+      {credits.map((c) => (
+        <li style="grid-template-columns:96px 1fr;align-items:center">
+          <img src={`/assets/img/${c.file}`} alt="" width="96" height="64" loading="lazy" style="width:96px;height:64px;object-fit:cover;border-radius:8px" />
+          <span><a class="link" href={c.page} rel="noopener" target="_blank">Photograph by {c.by}</a>, {c.source}, <a href={c.licenceUrl} rel="noopener license" target="_blank">{c.licence}</a></span>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>

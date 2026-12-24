@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import TileMap from '../components/TileMap.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
+import AskBox from '../components/AskBox.astro';
+import { guides, posts } from '../lib/content';
+import { DATA_FAQS } from '../lib/answers';
+import { STATES, US, METRICS, sorted, fmtPct } from '../lib/states';
+import { faqLd } from '../lib/schema';
+import { fmtDate } from '../lib/site';
+
+const allGuides = await guides();
+const latest = (await posts()).slice(0, 3);
+const icons = { 'Insurance and costs': 'shield', 'Finding care': 'search', Prevention: 'drop', Treatments: 'tooth', Emergencies: 'alert' } as const;
+const featuredPhoto = allGuides.filter((g) => g.data.image).slice(0, 3);
+const featuredIcon = allGuides.filter((g) => !featuredPhoto.includes(g)).slice(0, 3);
+const top = sorted('adultDentalVisitPct').filter((s) => s.adultDentalVisitYear === 2022);
+
+const faqs = DATA_FAQS.filter((f) => !f.q.startsWith('Can I download'));
+---
+<Base title="American Dental Guide" description="State-by-state dental health data for the United States: dental visits, water fluoridation and tooth loss for all 50 states and DC, from CDC public datasets." jsonld={[faqLd(faqs)]}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-enter>
+        <p class="eyebrow">CDC data for all 50 states and DC</p>
+        <h1>Dental health data for every US state</h1>
+        <p class="lede">See how many people visit a dentist, get fluoridated water and keep their natural teeth, state by state.</p>
+        <AskBox />
+        <div class="hero-fact">
+          <strong class="num">{fmtPct(US.adultDentalVisitPct)}</strong>
+          <span>of US adults visited a dentist in 2022, from 55.6% in Arkansas to 73.9% in Connecticut. Source: CDC.</span>
+        </div>
+      </div>
+      <div class="hero-map" data-enter>
+        <TileMap metricKey="adultDentalVisitPct" id="hero-map" />
+      </div>
+    </div>
+  </section>
+
+  {allGuides.length > 0 && <section class="section section-surface" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Guides</p>
+          <h2 id="guides-h">Guides to US dental coverage and care</h2>
+          <p class="lede">Each guide answers one question, lists its sources and shows the date we last checked it.</p>
+        </div>
+        <a class="btn btn-secondary" href="/guides/">See all {allGuides.length} guides</a>
+      </div>
+      {featuredPhoto.length > 0 && <div class="grid-3" style="margin-bottom:20px">
+        {featuredPhoto.map((g) => <GuideCard href={`/guides/${g.id}/`} title={g.data.title} description={g.data.description} tag={g.data.category} image={g.data.image} imageAlt={g.data.imageAlt} />)}
+      </div>}
+      <div class="grid-3">
+        {featuredIcon.map((g) => <GuideCard href={`/guides/${g.id}/`} title={g.data.title} description={g.data.description} tag={g.data.category} icon={icons[g.data.category]} />)}
+      </div>
+    </div>
+  </section>}
+
+  <section class="section section-navy" aria-labelledby="data-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow" style="color:#fff;opacity:.75">Data Center</p>
+          <h2 id="data-h">Oral health data for 51 jurisdictions</h2>
+          <p class="lede">Four CDC measures, mapped and ranked for every state and DC, free to download.</p>
+        </div>
+        <a class="btn btn-primary" href="/data/">Open the Data Center <Icon name="arrow" /></a>
+      </div>
+      <div class="grid-4 dark-stats">
+        {METRICS.map((m) => (
+          <a class="stat" href={`/data/?metric=${m.key}`}>
+            <span class="v">{fmtPct(US[m.key])}</span>
+            <span class="l">{m.label}, US, {m.year}</span>
+          </a>
+        ))}
+      </div>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="rank-card">
+          <h3>Highest adult dental visit rates, 2022</h3>
+          <ol class="rank-list">
+            {top.slice(0, 5).map((s, i) => <li><a href={`/data/states/${s.slug}/`}><span class="rk">{i + 1}</span><span>{s.state}</span><span class="val">{fmtPct(s.adultDentalVisitPct)}</span></a></li>)}
+          </ol>
+        </div>
+        <div class="rank-card">
+          <h3>Lowest adult dental visit rates, 2022</h3>
+          <ol class="rank-list">
+            {top.slice(-5).reverse().map((s, i) => <li><a href={`/data/states/${s.slug}/`}><span class="rk">{top.length - i}</span><span>{s.state}</span><span class="val">{fmtPct(s.adultDentalVisitPct)}</span></a></li>)}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="std-h">
+    <div class="wrap split">
+      <div class="split-photo"><img src="/assets/img/tap-water-glass-640.webp" srcset="/assets/img/tap-water-glass-640.webp 640w, /assets/img/tap-water-glass-1280.webp 1280w" sizes="(max-width: 860px) 100vw, 570px" alt="A person filling a glass with tap water at a kitchen sink" width="1280" height="853" loading="lazy" style="object-position:58% center" /></div>
+      <div style="display:grid;gap:20px">
+        <p class="eyebrow">Editorial standards</p>
+        <h2 id="std-h">Data from CDC, shown as published</h2>
+        <p class="lede">Every data page links to its CDC source. We do not estimate, model or fill gaps.</p>
+        <ul class="check-list">
+          <li><Icon name="check" /><span>Four oral health measures for all 50 states and DC</span></li>
+          <li><Icon name="check" /><span>Source and survey year named on every data page</span></li>
+          <li><Icon name="check" /><span>Full table free to download as CSV or JSON</span></li>
+          <li><Icon name="check" /><span>Any problem in a published value explained on the page</span></li>
+        </ul>
+        <p><a class="link" href="/editorial-policy/">Read our editorial policy</a></p>
+      </div>
+    </div>
+  </section>
+
+  {latest.length > 0 && <section class="section section-surface" aria-labelledby="blog-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Blog</p>
+          <h2 id="blog-h">Data stories from the blog</h2>
+        </div>
+        <a class="btn btn-secondary" href="/blog/">See all articles</a>
+      </div>
+      <div class="grid-3">
+        {latest.map((p) => (
+          <a class="card" href={`/blog/${p.id}/`}>
+            <span class="tag">{p.data.topic} · <time datetime={p.data.published.toISOString()}>{fmtDate(p.data.published)}</time></span>
+            <h3>{p.data.title}</h3>
+            <p>{p.data.description}</p>
+            <span class="go">Read the article <Icon name="arrow" /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>}
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="narrow">
+      <h2 id="faq-h" style="margin-bottom:24px">Common questions about US dental health</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p class="a">{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight section-surface" aria-labelledby="states-h">
+    <div class="wrap">
+      <h2 id="states-h" style="margin-bottom:22px">State dental health profiles</h2>
+      <div class="pill-list">
+        {STATES.map((s) => <a class="pill" href={`/data/states/${s.slug}/`}>{s.state}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .dark-stats .stat { background: color-mix(in srgb, var(--white) 6%, var(--navy)); border-color: color-mix(in srgb, var(--white) 14%, var(--navy)); color: var(--white); text-decoration: none; transition: transform .2s var(--ease), border-color .2s; }
+  .dark-stats .stat:hover { transform: translateY(-2px); border-color: var(--red); }
+  .dark-stats .stat .l { color: color-mix(in srgb, var(--white) 72%, var(--navy)); }
+  .rank-card { border-radius: var(--r-md); padding: 22px; background: color-mix(in srgb, var(--white) 6%, var(--navy)); border: 1px solid color-mix(in srgb, var(--white) 14%, var(--navy)); }
+  .rank-card h3 { margin-bottom: 10px; }
+  .rank-card .rank-list li a:hover { background: color-mix(in srgb, var(--white) 8%, var(--navy)); }
+  .rank-card .rank-list .rk { color: color-mix(in srgb, var(--white) 55%, var(--navy)); }
+  .hero-map { padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--white); box-shadow: var(--shadow); }
+</style>

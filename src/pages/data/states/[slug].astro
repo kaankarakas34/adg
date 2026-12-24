@@ -1,0 +1,120 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import Icon from '../../../components/Icon.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { STATES, METRICS, US, rankOf, fmtPct, fmtInt, type StateRow } from '../../../lib/states';
+import { breadcrumbLd, faqLd } from '../../../lib/schema';
+import { SITE } from '../../../lib/site';
+import { stateFaqs } from '../../../lib/answers';
+import { guides } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return STATES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: StateRow };
+const topGuides = (await guides()).slice(0, 3);
+const name = s.state;
+const the = name === 'District of Columbia' ? 'the District of Columbia' : name;
+const The = name === 'District of Columbia' ? 'The District of Columbia' : name;
+const path = `/data/states/${s.slug}/`;
+const crumbs = [
+  { href: '/data/', label: 'Data Center' },
+  { href: '/data/states/', label: 'States' },
+  { href: path, label: name },
+];
+
+const diff = (a: number, b: number) => {
+  const d = a - b;
+  if (Math.abs(d) < 0.05) return 'the same as';
+  return `${Math.abs(d).toFixed(1)} points ${d > 0 ? 'above' : 'below'}`;
+};
+const visitYear = s.adultDentalVisitYear;
+const summary = `In ${visitYear}, ${fmtPct(s.adultDentalVisitPct)} of adults in ${the} visited a dentist in the past year, ${diff(s.adultDentalVisitPct, US.adultDentalVisitPct)} the US figure of ${fmtPct(US.adultDentalVisitPct)}. ${fmtPct(s.fluoridationPct)} of people on public water systems received fluoridated water in 2022.`;
+
+const faqs = stateFaqs(s);
+
+const idx = STATES.findIndex((x) => x.slug === s.slug);
+const neighbors = [...STATES.slice(Math.max(0, idx - 3), idx), ...STATES.slice(idx + 1, idx + 4)];
+
+const pageLd = {
+  '@type': 'Dataset',
+  name: `Oral health indicators for ${name}`,
+  description: summary,
+  url: new URL(path, SITE.url).href,
+  isPartOf: { '@id': `${SITE.url}/data/#dataset` },
+  spatialCoverage: { '@type': 'State', name, address: { '@type': 'PostalAddress', addressRegion: s.abbr, addressCountry: 'US' } },
+  temporalCoverage: '2020/2022',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  creator: { '@id': `${SITE.url}/#organization` },
+  variableMeasured: METRICS.map((m) => ({ '@type': 'PropertyValue', name: m.label, value: s[m.key], unitText: 'percent' })),
+};
+---
+<Base title={`Dental health data for ${name}`} description={summary.slice(0, 158).replace(/\s+\S*$/, '') + '.'} jsonld={[breadcrumbLd(crumbs), pageLd, faqLd(faqs)]}>
+  <section class="wrap article-head" data-enter>
+    <Crumbs items={crumbs} />
+    <p class="eyebrow">State profile · {s.abbr}</p>
+    <h1>Dental health data for {name}</h1>
+    <p class="lede">{summary}</p>
+  </section>
+
+  <section class="wrap" aria-labelledby="stats-h" style="padding-bottom:clamp(48px,6vw,80px)">
+    <h2 id="stats-h" class="sr-only">{name} oral health measures</h2>
+    <div class="grid-2">
+      {METRICS.map((m) => {
+        const v = s[m.key] as number;
+        const us = US[m.key];
+        const rank = rankOf(s, m.key);
+        const year = m.key === 'adultDentalVisitPct' ? String(visitYear) : m.year;
+        return (
+          <div class="stat">
+            <span class="l">{m.label}, {year}</span>
+            <span class="v">{fmtPct(v)}</span>
+            <div class="bar" role="img" aria-label={`${name} ${fmtPct(v)}, United States ${fmtPct(us)}`}><i style={`width:${v}%`}></i><b style={`left:${us}%`}></b></div>
+            <span class="cmp">US {fmtPct(us)} · Rank {rank} of 51 {m.higherIsBetter ? '(1 = highest)' : '(1 = lowest)'}</span>
+          </div>
+        );
+      })}
+    </div>
+    <p class="muted" style="font-size:0.9rem;margin-top:16px">The red mark on each bar shows the US figure. Fluoridation counts {fmtInt(s.fluoridatedPopulation)} of {fmtInt(s.cwsPopulation)} people on community water systems in {the}.
+      {visitYear !== 2022 && ' The adult dental visit figure is from 2020, because the published 2022 value is far outside every other state. See the methodology.'}
+      {s.abbr === 'UT' && ' Utah passed a law in 2025 ending community water fluoridation, after this data was collected.'}
+      {s.abbr === 'FL' && ' Florida passed a law in 2025 ending community water fluoridation, after this data was collected.'}
+    </p>
+  </section>
+
+  {topGuides.length > 0 && <section class="section-tight section-surface" aria-labelledby="care-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 id="care-h">Dental care guides for {name} residents</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {topGuides.map((g) => <GuideCard href={`/guides/${g.id}/`} title={g.data.title} description={g.data.description} tag={g.data.category} />)}
+      </div>
+    </div>
+  </section>}
+
+  <section class="section-tight" aria-labelledby="faq-h">
+    <div class="narrow">
+      <h2 id="faq-h" style="margin-bottom:22px">Questions about dental health in {the}</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary>{f.q}</summary><p class="a">{f.a}</p></details>)}
+      </div>
+      <div class="sources" style="margin-top:32px">
+        <h3 style="font-size:1rem;margin-bottom:8px">Sources</h3>
+        <ol>{[...new Map(METRICS.map((m) => [m.sourceUrl, m])).values()].map((m) => <li><a href={m.sourceUrl} rel="noopener" target="_blank">{m.source}</a></li>)}</ol>
+      </div>
+      <h2 style="font-size:1.25rem;margin-block:44px 14px">Compare nearby in the list</h2>
+      <div class="pill-list" style="margin-bottom:clamp(56px,7vw,96px)">
+        {neighbors.map((n) => <a class="pill" href={`/data/states/${n.slug}/`}>{n.state}</a>)}
+        <a class="pill" href="/data/">All states <Icon name="arrow" class="pill-ic" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pill :global(.pill-ic) { width: 16px; height: 16px; margin-left: 6px; }
+</style>

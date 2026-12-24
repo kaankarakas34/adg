@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import { breadcrumbLd } from '../lib/schema';
+const crumbs = [{ href: '/editorial-policy/', label: 'Editorial policy' }];
+---
+<Base title="Editorial policy" description="How American Dental Guide sources, writes, updates and corrects its dental health data pages and articles." jsonld={[breadcrumbLd(crumbs)]}>
+  <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
+    <header class="article-head" data-enter>
+      <Crumbs items={crumbs} />
+      <h1>Editorial policy</h1>
+      <p class="lede">How we source, write, update and correct what we publish.</p>
+    </header>
+    <div class="prose">
+      <h2>Sources</h2>
+      <p>We rely first on US federal agencies, including CDC, CMS, Medicare.gov, Medicaid.gov, HRSA and the National Institutes of Health, then on professional bodies such as the American Dental Association and the American Academy of Pediatric Dentistry. Every article and data page lists its sources.</p>
+      <h2>Data</h2>
+      <p>Data Center figures are shown as the source publishes them. We do not estimate, model or fill gaps. When a published value looks wrong, we say so on the page and explain what we show instead. See the <a href="/data/methodology/">methodology</a>.</p>
+      <h2>Writing</h2>
+      <ul>
+        <li>We write in plain English for patients and families.</li>
+        <li>Each article opens with key takeaways that answer the main question directly.</li>
+        <li>We do not give individual dental or medical advice.</li>
+      </ul>
+      <h2>Independence</h2>
+      <p>No dentist, insurer, manufacturer or advertiser pays for, reviews or approves our content before it is published.</p>
+      <h2>Updates and corrections</h2>
+      <p>Each article shows when it was published and last updated. We review articles when federal or state rules change. If you find an error, <a href="mailto:editors@americandentalguide.example">email the editors</a> and we will correct it and update the page date.</p>
+    </div>
+  </article>
+</Base>

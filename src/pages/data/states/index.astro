@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Crumbs from '../../../components/Crumbs.astro';
+import { STATES, fmtPct } from '../../../lib/states';
+import { breadcrumbLd } from '../../../lib/schema';
+const crumbs = [{ href: '/data/', label: 'Data Center' }, { href: '/data/states/', label: 'States' }];
+const list = { '@type': 'ItemList', name: 'State dental health profiles', itemListElement: STATES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://americandentalguide.com/data/states/${s.slug}/`, name: s.state })) };
+---
+<Base title="Dental health profiles for all 50 states and DC" description="Open a dental health profile for any US state or the District of Columbia: dental visits, water fluoridation and tooth loss compared with the US." jsonld={[breadcrumbLd(crumbs), list]}>
+  <section class="wrap article-head" data-enter>
+    <Crumbs items={crumbs} />
+    <h1>Dental health profiles for all 50 states and DC</h1>
+    <p class="lede">Each profile compares a state with the US on four CDC measures and ranks it among the 51.</p>
+  </section>
+  <section class="wrap" aria-label="States" style="padding-bottom:clamp(64px,8vw,104px)">
+    <div class="grid-4">
+      {STATES.map((s) => (
+        <a class="card" href={`/data/states/${s.slug}/`} style="padding:18px 20px;gap:6px">
+          <span class="tag">{s.abbr}</span>
+          <h2 style="font-size:1.08rem;letter-spacing:-0.01em">{s.state}</h2>
+          <p style="font-size:0.9rem" class="num">Adult visits {fmtPct(s.adultDentalVisitPct)} · Fluoridated {fmtPct(s.fluoridationPct)}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

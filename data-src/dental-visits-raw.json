@@ -1,0 +1,110 @@
+[{"yearstart":"2020","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"CRDPREV","datavalue":"62.5","lowconfidencelimit":"59.9","highconfidencelimit":"65.0"}
+,{"yearstart":"2022","locationabbr":"AK","locationdesc":"Alaska","datavaluetypeid":"CRDPREV","datavalue":"61.8","lowconfidencelimit":"60.0","highconfidencelimit":"63.6"}
+,{"yearstart":"2020","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"CRDPREV","datavalue":"61.4","lowconfidencelimit":"59.6","highconfidencelimit":"63.1"}
+,{"yearstart":"2022","locationabbr":"AL","locationdesc":"Alabama","datavaluetypeid":"CRDPREV","datavalue":"58.2","lowconfidencelimit":"55.8","highconfidencelimit":"60.6"}
+,{"yearstart":"2020","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"CRDPREV","datavalue":"57.0","lowconfidencelimit":"55.1","highconfidencelimit":"59.0"}
+,{"yearstart":"2022","locationabbr":"AR","locationdesc":"Arkansas","datavaluetypeid":"CRDPREV","datavalue":"55.6","lowconfidencelimit":"53.8","highconfidencelimit":"57.4"}
+,{"yearstart":"2020","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"CRDPREV","datavalue":"61.2","lowconfidencelimit":"59.8","highconfidencelimit":"62.6"}
+,{"yearstart":"2022","locationabbr":"AZ","locationdesc":"Arizona","datavaluetypeid":"CRDPREV","datavalue":"60.7","lowconfidencelimit":"59.1","highconfidencelimit":"62.3"}
+,{"yearstart":"2020","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"CRDPREV","datavalue":"64.6","lowconfidencelimit":"62.7","highconfidencelimit":"66.5"}
+,{"yearstart":"2022","locationabbr":"CA","locationdesc":"California","datavaluetypeid":"CRDPREV","datavalue":"66.2","lowconfidencelimit":"64.9","highconfidencelimit":"67.5"}
+,{"yearstart":"2020","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"CRDPREV","datavalue":"67.2","lowconfidencelimit":"66.1","highconfidencelimit":"68.3"}
+,{"yearstart":"2022","locationabbr":"CO","locationdesc":"Colorado","datavaluetypeid":"CRDPREV","datavalue":"66.4","lowconfidencelimit":"65.1","highconfidencelimit":"67.6"}
+,{"yearstart":"2020","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"CRDPREV","datavalue":"73.2","lowconfidencelimit":"71.7","highconfidencelimit":"74.7"}
+,{"yearstart":"2022","locationabbr":"CT","locationdesc":"Connecticut","datavaluetypeid":"CRDPREV","datavalue":"73.9","lowconfidencelimit":"72.6","highconfidencelimit":"75.2"}
+,{"yearstart":"2020","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"CRDPREV","datavalue":"67.9","lowconfidencelimit":"65.7","highconfidencelimit":"70.0"}
+,{"yearstart":"2022","locationabbr":"DC","locationdesc":"District of Columbia","datavaluetypeid":"CRDPREV","datavalue":"70.4","lowconfidencelimit":"68.2","highconfidencelimit":"72.5"}
+,{"yearstart":"2020","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"CRDPREV","datavalue":"64.5","lowconfidencelimit":"62.4","highconfidencelimit":"66.5"}
+,{"yearstart":"2022","locationabbr":"DE","locationdesc":"Delaware","datavaluetypeid":"CRDPREV","datavalue":"64.6","lowconfidencelimit":"62.4","highconfidencelimit":"66.7"}
+,{"yearstart":"2020","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"CRDPREV","datavalue":"61.2","lowconfidencelimit":"59.3","highconfidencelimit":"63.0"}
+,{"yearstart":"2022","locationabbr":"FL","locationdesc":"Florida","datavaluetypeid":"CRDPREV","datavalue":"61.2","lowconfidencelimit":"59.4","highconfidencelimit":"62.9"}
+,{"yearstart":"2020","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"CRDPREV","datavalue":"60.7","lowconfidencelimit":"59.0","highconfidencelimit":"62.4"}
+,{"yearstart":"2022","locationabbr":"GA","locationdesc":"Georgia","datavaluetypeid":"CRDPREV","datavalue":"59.9","lowconfidencelimit":"58.4","highconfidencelimit":"61.5"}
+,{"yearstart":"2020","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"CRDPREV","datavalue":"58.8","lowconfidencelimit":"54.9","highconfidencelimit":"62.6"}
+,{"yearstart":"2022","locationabbr":"GU","locationdesc":"Guam","datavaluetypeid":"CRDPREV","datavalue":"56.3","lowconfidencelimit":"51.9","highconfidencelimit":"60.6"}
+,{"yearstart":"2020","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"CRDPREV","datavalue":"74.7","lowconfidencelimit":"73.3","highconfidencelimit":"76.0"}
+,{"yearstart":"2022","locationabbr":"HI","locationdesc":"Hawaii","datavaluetypeid":"CRDPREV","datavalue":"71.9","lowconfidencelimit":"70.4","highconfidencelimit":"73.3"}
+,{"yearstart":"2020","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"CRDPREV","datavalue":"68.1","lowconfidencelimit":"67.0","highconfidencelimit":"69.2"}
+,{"yearstart":"2022","locationabbr":"IA","locationdesc":"Iowa","datavaluetypeid":"CRDPREV","datavalue":"68.3","lowconfidencelimit":"67.0","highconfidencelimit":"69.6"}
+,{"yearstart":"2020","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"CRDPREV","datavalue":"67.6","lowconfidencelimit":"65.8","highconfidencelimit":"69.2"}
+,{"yearstart":"2022","locationabbr":"ID","locationdesc":"Idaho","datavaluetypeid":"CRDPREV","datavalue":"68.7","lowconfidencelimit":"67.3","highconfidencelimit":"70.1"}
+,{"yearstart":"2020","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"CRDPREV","datavalue":"68.4","lowconfidencelimit":"66.3","highconfidencelimit":"70.4"}
+,{"yearstart":"2022","locationabbr":"IL","locationdesc":"Illinois","datavaluetypeid":"CRDPREV","datavalue":"65.9","lowconfidencelimit":"64.0","highconfidencelimit":"67.7"}
+,{"yearstart":"2020","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"CRDPREV","datavalue":"63.0","lowconfidencelimit":"61.7","highconfidencelimit":"64.2"}
+,{"yearstart":"2022","locationabbr":"IN","locationdesc":"Indiana","datavaluetypeid":"CRDPREV","datavalue":"63.1","lowconfidencelimit":"61.9","highconfidencelimit":"64.2"}
+,{"yearstart":"2020","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"CRDPREV","datavalue":"67.3","lowconfidencelimit":"66.1","highconfidencelimit":"68.5"}
+,{"yearstart":"2022","locationabbr":"KS","locationdesc":"Kansas","datavaluetypeid":"CRDPREV","datavalue":"66.0","lowconfidencelimit":"64.8","highconfidencelimit":"67.3"}
+,{"yearstart":"2020","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"CRDPREV","datavalue":"57.2","lowconfidencelimit":"55.2","highconfidencelimit":"59.2"}
+,{"yearstart":"2022","locationabbr":"KY","locationdesc":"Kentucky","datavaluetypeid":"CRDPREV","datavalue":"60.3","lowconfidencelimit":"58.1","highconfidencelimit":"62.4"}
+,{"yearstart":"2020","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"CRDPREV","datavalue":"59.1","lowconfidencelimit":"57.2","highconfidencelimit":"61.0"}
+,{"yearstart":"2022","locationabbr":"LA","locationdesc":"Louisiana","datavaluetypeid":"CRDPREV","datavalue":"60.4","lowconfidencelimit":"58.6","highconfidencelimit":"62.1"}
+,{"yearstart":"2020","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"CRDPREV","datavalue":"73.3","lowconfidencelimit":"71.8","highconfidencelimit":"74.8"}
+,{"yearstart":"2022","locationabbr":"MA","locationdesc":"Massachusetts","datavaluetypeid":"CRDPREV","datavalue":"73.2","lowconfidencelimit":"72.0","highconfidencelimit":"74.3"}
+,{"yearstart":"2020","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"CRDPREV","datavalue":"66.2","lowconfidencelimit":"65.1","highconfidencelimit":"67.4"}
+,{"yearstart":"2022","locationabbr":"MD","locationdesc":"Maryland","datavaluetypeid":"CRDPREV","datavalue":"66.7","lowconfidencelimit":"65.5","highconfidencelimit":"67.9"}
+,{"yearstart":"2020","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"CRDPREV","datavalue":"66.7","lowconfidencelimit":"65.3","highconfidencelimit":"68.1"}
+,{"yearstart":"2022","locationabbr":"ME","locationdesc":"Maine","datavaluetypeid":"CRDPREV","datavalue":"65.2","lowconfidencelimit":"63.8","highconfidencelimit":"66.5"}
+,{"yearstart":"2020","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"CRDPREV","datavalue":"69.2","lowconfidencelimit":"67.8","highconfidencelimit":"70.7"}
+,{"yearstart":"2022","locationabbr":"MI","locationdesc":"Michigan","datavaluetypeid":"CRDPREV","datavalue":"69.4","lowconfidencelimit":"68.1","highconfidencelimit":"70.6"}
+,{"yearstart":"2020","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"CRDPREV","datavalue":"69.6","lowconfidencelimit":"68.7","highconfidencelimit":"70.5"}
+,{"yearstart":"2022","locationabbr":"MN","locationdesc":"Minnesota","datavaluetypeid":"CRDPREV","datavalue":"68.4","lowconfidencelimit":"67.4","highconfidencelimit":"69.4"}
+,{"yearstart":"2020","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"CRDPREV","datavalue":"63.0","lowconfidencelimit":"61.7","highconfidencelimit":"64.3"}
+,{"yearstart":"2022","locationabbr":"MO","locationdesc":"Missouri","datavaluetypeid":"CRDPREV","datavalue":"61.2","lowconfidencelimit":"59.7","highconfidencelimit":"62.8"}
+,{"yearstart":"2020","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"CRDPREV","datavalue":"57.7","lowconfidencelimit":"56.1","highconfidencelimit":"59.3"}
+,{"yearstart":"2022","locationabbr":"MS","locationdesc":"Mississippi","datavaluetypeid":"CRDPREV","datavalue":"9.4","lowconfidencelimit":"8.2","highconfidencelimit":"10.7"}
+,{"yearstart":"2020","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"CRDPREV","datavalue":"64.2","lowconfidencelimit":"62.7","highconfidencelimit":"65.6"}
+,{"yearstart":"2022","locationabbr":"MT","locationdesc":"Montana","datavaluetypeid":"CRDPREV","datavalue":"64.1","lowconfidencelimit":"62.7","highconfidencelimit":"65.6"}
+,{"yearstart":"2020","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"CRDPREV","datavalue":"65.5","lowconfidencelimit":"64.0","highconfidencelimit":"67.1"}
+,{"yearstart":"2022","locationabbr":"NC","locationdesc":"North Carolina","datavaluetypeid":"CRDPREV","datavalue":"63.6","lowconfidencelimit":"61.6","highconfidencelimit":"65.5"}
+,{"yearstart":"2020","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"CRDPREV","datavalue":"66.3","lowconfidencelimit":"64.3","highconfidencelimit":"68.3"}
+,{"yearstart":"2022","locationabbr":"ND","locationdesc":"North Dakota","datavaluetypeid":"CRDPREV","datavalue":"66.6","lowconfidencelimit":"64.8","highconfidencelimit":"68.4"}
+,{"yearstart":"2020","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"CRDPREV","datavalue":"68.1","lowconfidencelimit":"67.0","highconfidencelimit":"69.3"}
+,{"yearstart":"2022","locationabbr":"NE","locationdesc":"Nebraska","datavaluetypeid":"CRDPREV","datavalue":"66.2","lowconfidencelimit":"64.7","highconfidencelimit":"67.7"}
+,{"yearstart":"2020","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"CRDPREV","datavalue":"69.7","lowconfidencelimit":"68.1","highconfidencelimit":"71.3"}
+,{"yearstart":"2022","locationabbr":"NH","locationdesc":"New Hampshire","datavaluetypeid":"CRDPREV","datavalue":"69.0","lowconfidencelimit":"67.3","highconfidencelimit":"70.6"}
+,{"yearstart":"2020","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"CRDPREV","datavalue":"68.1","lowconfidencelimit":"67.0","highconfidencelimit":"69.3"}
+,{"yearstart":"2022","locationabbr":"NJ","locationdesc":"New Jersey","datavaluetypeid":"CRDPREV","datavalue":"68.3","lowconfidencelimit":"66.8","highconfidencelimit":"69.7"}
+,{"yearstart":"2020","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"CRDPREV","datavalue":"63.7","lowconfidencelimit":"61.8","highconfidencelimit":"65.6"}
+,{"yearstart":"2022","locationabbr":"NM","locationdesc":"New Mexico","datavaluetypeid":"CRDPREV","datavalue":"61.7","lowconfidencelimit":"59.7","highconfidencelimit":"63.7"}
+,{"yearstart":"2020","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"CRDPREV","datavalue":"60.8","lowconfidencelimit":"58.0","highconfidencelimit":"63.6"}
+,{"yearstart":"2022","locationabbr":"NV","locationdesc":"Nevada","datavaluetypeid":"CRDPREV","datavalue":"60.8","lowconfidencelimit":"58.3","highconfidencelimit":"63.3"}
+,{"yearstart":"2020","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"CRDPREV","datavalue":"66.7","lowconfidencelimit":"65.6","highconfidencelimit":"67.8"}
+,{"yearstart":"2022","locationabbr":"NY","locationdesc":"New York","datavaluetypeid":"CRDPREV","datavalue":"64.3","lowconfidencelimit":"63.3","highconfidencelimit":"65.3"}
+,{"yearstart":"2020","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"CRDPREV","datavalue":"65.3","lowconfidencelimit":"64.1","highconfidencelimit":"66.4"}
+,{"yearstart":"2022","locationabbr":"OH","locationdesc":"Ohio","datavaluetypeid":"CRDPREV","datavalue":"64.4","lowconfidencelimit":"63.2","highconfidencelimit":"65.5"}
+,{"yearstart":"2020","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"CRDPREV","datavalue":"59.9","lowconfidencelimit":"58.2","highconfidencelimit":"61.6"}
+,{"yearstart":"2022","locationabbr":"OK","locationdesc":"Oklahoma","datavaluetypeid":"CRDPREV","datavalue":"58.8","lowconfidencelimit":"57.3","highconfidencelimit":"60.4"}
+,{"yearstart":"2020","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"CRDPREV","datavalue":"68.0","lowconfidencelimit":"66.5","highconfidencelimit":"69.5"}
+,{"yearstart":"2022","locationabbr":"OR","locationdesc":"Oregon","datavaluetypeid":"CRDPREV","datavalue":"66.2","lowconfidencelimit":"64.6","highconfidencelimit":"67.8"}
+,{"yearstart":"2020","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"CRDPREV","datavalue":"68.1","lowconfidencelimit":"66.4","highconfidencelimit":"69.8"}
+,{"yearstart":"2022","locationabbr":"PA","locationdesc":"Pennsylvania","datavaluetypeid":"CRDPREV","datavalue":"67.7","lowconfidencelimit":"65.6","highconfidencelimit":"69.8"}
+,{"yearstart":"2020","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"CRDPREV","datavalue":"56.8","lowconfidencelimit":"54.5","highconfidencelimit":"59.1"}
+,{"yearstart":"2022","locationabbr":"PR","locationdesc":"Puerto Rico","datavaluetypeid":"CRDPREV","datavalue":"62.7","lowconfidencelimit":"60.8","highconfidencelimit":"64.5"}
+,{"yearstart":"2020","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"CRDPREV","datavalue":"74.2","lowconfidencelimit":"72.4","highconfidencelimit":"75.9"}
+,{"yearstart":"2022","locationabbr":"RI","locationdesc":"Rhode Island","datavaluetypeid":"CRDPREV","datavalue":"70.3","lowconfidencelimit":"68.5","highconfidencelimit":"72.0"}
+,{"yearstart":"2020","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"CRDPREV","datavalue":"67.7","lowconfidencelimit":"65.8","highconfidencelimit":"69.6"}
+,{"yearstart":"2022","locationabbr":"SC","locationdesc":"South Carolina","datavaluetypeid":"CRDPREV","datavalue":"63.1","lowconfidencelimit":"61.7","highconfidencelimit":"64.4"}
+,{"yearstart":"2020","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"CRDPREV","datavalue":"69.5","lowconfidencelimit":"67.0","highconfidencelimit":"71.9"}
+,{"yearstart":"2022","locationabbr":"SD","locationdesc":"South Dakota","datavaluetypeid":"CRDPREV","datavalue":"69.6","lowconfidencelimit":"66.5","highconfidencelimit":"72.7"}
+,{"yearstart":"2020","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"CRDPREV","datavalue":"59.7","lowconfidencelimit":"57.7","highconfidencelimit":"61.7"}
+,{"yearstart":"2022","locationabbr":"TN","locationdesc":"Tennessee","datavaluetypeid":"CRDPREV","datavalue":"59.5","lowconfidencelimit":"57.7","highconfidencelimit":"61.3"}
+,{"yearstart":"2020","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"CRDPREV","datavalue":"57.5","lowconfidencelimit":"55.7","highconfidencelimit":"59.4"}
+,{"yearstart":"2022","locationabbr":"TX","locationdesc":"Texas","datavaluetypeid":"CRDPREV","datavalue":"57.9","lowconfidencelimit":"56.3","highconfidencelimit":"59.4"}
+,{"yearstart":"2020","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"CRDPREV","datavalue":"64.8","lowconfidencelimit":"64.4","highconfidencelimit":"65.1"}
+,{"yearstart":"2022","locationabbr":"US","locationdesc":"United States","datavaluetypeid":"CRDPREV","datavalue":"63.9","lowconfidencelimit":"63.6","highconfidencelimit":"64.2"}
+,{"yearstart":"2020","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"CRDPREV","datavalue":"73.0","lowconfidencelimit":"71.9","highconfidencelimit":"74.1"}
+,{"yearstart":"2022","locationabbr":"UT","locationdesc":"Utah","datavaluetypeid":"CRDPREV","datavalue":"71.3","lowconfidencelimit":"70.1","highconfidencelimit":"72.5"}
+,{"yearstart":"2020","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"CRDPREV","datavalue":"70.0","lowconfidencelimit":"68.7","highconfidencelimit":"71.3"}
+,{"yearstart":"2022","locationabbr":"VA","locationdesc":"Virginia","datavaluetypeid":"CRDPREV","datavalue":"68.4","lowconfidencelimit":"67.1","highconfidencelimit":"69.8"}
+,{"yearstart":"2020","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"CRDPREV"}
+,{"yearstart":"2022","locationabbr":"VI","locationdesc":"Virgin Islands","datavaluetypeid":"CRDPREV","datavalue":"54.1","lowconfidencelimit":"47.0","highconfidencelimit":"61.0"}
+,{"yearstart":"2020","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"CRDPREV","datavalue":"68.5","lowconfidencelimit":"66.7","highconfidencelimit":"70.3"}
+,{"yearstart":"2022","locationabbr":"VT","locationdesc":"Vermont","datavaluetypeid":"CRDPREV","datavalue":"68.0","lowconfidencelimit":"66.5","highconfidencelimit":"69.4"}
+,{"yearstart":"2020","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"CRDPREV","datavalue":"69.3","lowconfidencelimit":"68.3","highconfidencelimit":"70.4"}
+,{"yearstart":"2022","locationabbr":"WA","locationdesc":"Washington","datavaluetypeid":"CRDPREV","datavalue":"67.8","lowconfidencelimit":"67.1","highconfidencelimit":"68.6"}
+,{"yearstart":"2020","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"CRDPREV","datavalue":"71.8","lowconfidencelimit":"70.0","highconfidencelimit":"73.6"}
+,{"yearstart":"2022","locationabbr":"WI","locationdesc":"Wisconsin","datavaluetypeid":"CRDPREV","datavalue":"68.2","lowconfidencelimit":"67.0","highconfidencelimit":"69.4"}
+,{"yearstart":"2020","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"CRDPREV","datavalue":"57.7","lowconfidencelimit":"56.1","highconfidencelimit":"59.3"}
+,{"yearstart":"2022","locationabbr":"WV","locationdesc":"West Virginia","datavaluetypeid":"CRDPREV","datavalue":"56.6","lowconfidencelimit":"54.9","highconfidencelimit":"58.3"}
+,{"yearstart":"2020","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"CRDPREV","datavalue":"65.4","lowconfidencelimit":"63.4","highconfidencelimit":"67.4"}
+,{"yearstart":"2022","locationabbr":"WY","locationdesc":"Wyoming","datavaluetypeid":"CRDPREV","datavalue":"65.2","lowconfidencelimit":"63.3","highconfidencelimit":"67.0"}]

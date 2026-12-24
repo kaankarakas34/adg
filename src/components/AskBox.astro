@@ -1,0 +1,182 @@
+---
+interface Props { value?: string; examples?: string[]; compact?: boolean }
+const {
+  value = '',
+  examples = ['Is the water fluoridated in Texas?', 'How many adults in Ohio see a dentist?', 'Which state has the most tooth loss?'],
+  compact = false,
+} = Astro.props;
+---
+<div class:list={['ask', { 'ask-compact': compact }]} data-ask>
+  <form class="ask-form" action="/ask/" method="get" role="search">
+    <label for="ask-q" class="ask-label">Ask about dental health in any state</label>
+    <div class="ask-row">
+      <svg class="ask-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="ask-q" name="q" type="search" value={value} autocomplete="off" enterkeyhint="search" maxlength="200" placeholder="How many adults in Florida see a dentist?" />
+      <button class="btn btn-primary" type="submit">Get answer</button>
+    </div>
+  </form>
+  <div class="ask-chips" aria-label="Example questions">
+    {examples.map((e) => <button type="button" class="ask-chip" data-q={e}>{e}</button>)}
+  </div>
+  <div class="ask-out" aria-live="polite" hidden></div>
+</div>
+
+<style>
+  .ask { display: grid; gap: 12px; }
+  .ask-label { font-weight: 680; font-size: 0.98rem; }
+  .ask-form { display: grid; gap: 8px; }
+  .ask-row {
+    position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 48px;
+    background: var(--white); border: 1.5px solid color-mix(in srgb, var(--navy) 22%, var(--white)); border-radius: 999px;
+    box-shadow: var(--shadow); transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ask-row:focus-within { border-color: var(--navy); box-shadow: 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent), var(--shadow); }
+  .ask-ic { position: absolute; left: 18px; width: 20px; height: 20px; color: var(--ink-3); }
+  .ask-row input {
+    flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 1.05rem; color: var(--navy); min-height: 48px;
+  }
+  .ask-row input::placeholder { color: var(--ink-3); }
+  .ask-row input::-webkit-search-cancel-button { cursor: pointer; }
+  .ask-row .btn { flex: none; }
+  .ask-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ask-chip {
+    font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 14px; min-height: 44px; cursor: pointer; text-align: left;
+    transition: border-color 0.2s, color 0.2s, transform 0.18s var(--ease);
+  }
+  .ask-chip:hover { border-color: var(--navy); color: var(--navy); transform: translateY(-2px); }
+  .ask-chip:active { transform: scale(0.98); }
+  .ask-out { display: grid; gap: 10px; animation: enter 0.4s var(--ease) both; }
+  .ask-out :global(.ask-card) {
+    border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: var(--r-md); background: var(--white); padding: 18px 20px; display: grid; gap: 8px;
+  }
+  .ask-out :global(.ask-card h3) { font-size: 1.02rem; letter-spacing: -0.01em; }
+  .ask-out :global(.ask-card p) { color: var(--ink-2); font-size: 0.97rem; line-height: 1.55; }
+  .ask-out :global(.ask-src) { font-size: 0.88rem; color: var(--ink-3); }
+  .ask-out :global(.ask-alert) { border-left-color: var(--red); background: var(--red-wash); }
+  .ask-out :global(.ask-alert h3) { color: var(--red-ink); }
+  .ask-out :global(.ask-more) { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.92rem; }
+  .ask-out :global(.ask-more a) { min-height: 32px; display: inline-flex; align-items: center; }
+  @media (max-width: 520px) {
+    .ask-row { flex-wrap: wrap; border-radius: var(--r-md); padding: 6px 6px 6px 44px; }
+    .ask-ic { top: 20px; left: 16px; }
+    .ask-row .btn { width: calc(100% + 38px); margin-left: -38px; }
+  }
+</style>
+
+<script>
+  type A = { q: string; a: string; url: string; title: string; kind: string; state?: string };
+  let index: Promise<{ items: A[]; tokens: string[][]; qtokens: string[][]; idf: Map<string, number> }> | null = null;
+
+  const STOP = new Set('a an the and or of to in on for is are was were be do does did can could should would i my me we our you your it its this that what which who how when where why with at by from about any much many there their them they as if than then so not no yes get got have has had will vs us usa america american americans state states'.split(' '));
+  const MAP: Record<string, string> = {
+    teeth: 'tooth', toothache: 'pain', ache: 'pain', aching: 'pain', hurts: 'pain', hurt: 'pain',
+    kids: 'child', kid: 'child', children: 'child', baby: 'child', babies: 'child', toddler: 'child', son: 'child', daughter: 'child',
+    covers: 'cover', covered: 'cover', coverage: 'cover', insured: 'insurance', plan: 'insurance', plans: 'insurance',
+    price: 'cost', prices: 'cost', costs: 'cost', pay: 'cost', pays: 'cost', paid: 'cost', afford: 'cost', cheap: 'cost', expensive: 'cost', free: 'cost',
+    fluoride: 'fluorid', fluoridated: 'fluorid', fluoridation: 'fluorid', water: 'fluorid',
+    dentures: 'denture', implants: 'implant', bridges: 'bridge', crowns: 'crown', fillings: 'filling', cavities: 'cavity',
+    dentists: 'dentist', seniors: 'older', elderly: 'older', '65': 'older', retirees: 'older',
+    knocked: 'knock', knock: 'knock', broke: 'broken', cracked: 'broken', chipped: 'broken',
+    er: 'emergency', urgent: 'emergency', swollen: 'swelling', swell: 'swelling', bleed: 'bleeding',
+    visits: 'visit', visited: 'visit', go: 'visit', see: 'visit', checkup: 'visit', cleaning: 'visit', cleanings: 'visit',
+    lost: 'loss', lose: 'loss', losing: 'loss', missing: 'loss', toothless: 'loss',
+  };
+  const EMERGENCY = new Set(['swelling', 'bleeding', 'abscess', 'fever', 'breathing', 'swallowing', 'infection']);
+  const STATE_NAMES: [string, string][] = [];
+
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, ' ');
+  const toks = (s: string) =>
+    norm(s).split(/\s+/).filter(Boolean).map((t) => MAP[t] ?? t.replace(/(ies)$/, 'y').replace(/(?<=[a-z]{3})s$/, '')).filter((t) => !STOP.has(t) && t.length > 1);
+
+  function load() {
+    index ??= fetch('/answers.json')
+      .then((r) => r.json())
+      .then((items: A[]) => {
+        for (const n of new Set(items.map((i) => i.state).filter(Boolean) as string[])) STATE_NAMES.push([norm(n).trim(), n]);
+        STATE_NAMES.push(['dc', 'District of Columbia'], ['washington dc', 'District of Columbia']);
+        STATE_NAMES.sort((a, b) => b[0].length - a[0].length);
+        const stripState = (s: string, st?: string) => (st ? norm(s).replace(norm(st).trim(), ' ') : s);
+        const tokens = items.map((i) => toks(stripState(`${i.q} ${i.a} ${i.title}`, i.state)));
+        const qtokens = items.map((i) => toks(stripState(`${i.q} ${i.title}`, i.state)));
+        const df = new Map<string, number>();
+        tokens.forEach((t) => new Set(t).forEach((w) => df.set(w, (df.get(w) ?? 0) + 1)));
+        const idf = new Map<string, number>();
+        df.forEach((n, w) => idf.set(w, Math.log(1 + items.length / n)));
+        return { items, tokens, qtokens, idf };
+      });
+    return index;
+  }
+
+  function findState(q: string) {
+    const n = ` ${norm(q)} `;
+    for (const [key, name] of STATE_NAMES) {
+      if (key === 'virginia' && n.includes(' west virginia ')) continue;
+      if (n.includes(` ${key} `)) return { name, rest: n.replace(` ${key} `, ' ') };
+    }
+    return { name: undefined, rest: q };
+  }
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  async function answer(root: HTMLElement, raw: string) {
+    const out = root.querySelector<HTMLElement>('.ask-out')!;
+    const q = raw.trim();
+    if (!q) { out.hidden = true; return; }
+    out.hidden = false;
+    out.innerHTML = '<p class="ask-src">Looking through the data…</p>';
+    const { items, tokens, qtokens, idf } = await load();
+    const st = findState(q);
+    const qt = [...new Set(toks(st.rest))];
+    const scored = items.map((it, i) => {
+      if (it.state && st.name && it.state !== st.name) return { it, s: 0 };
+      if (it.state && !st.name) return { it, s: 0 }; // state answers only when a state is named
+      let s = 0, hit = 0;
+      for (const w of qt) {
+        const wt = idf.get(w) ?? 0;
+        if (qtokens[i].includes(w)) { s += 2 * wt; hit++; } else if (tokens[i].includes(w)) { s += wt; hit++; }
+      }
+      if (qt.length && hit / qt.length < 0.5) s = 0; // most of the question must be covered
+      if (it.state && st.name === it.state && s > 0) s += 3;
+      return { it, s };
+    }).filter((x) => x.s > 0).sort((a, b) => b.s - a.s);
+
+    const emergency = qt.some((w) => EMERGENCY.has(w));
+    let html = '';
+    if (emergency) {
+      html += `<div class="ask-card ask-alert"><h3>If there is swelling with fever, or trouble breathing or swallowing, call 911</h3><p>A spreading dental infection needs emergency care right away. For other urgent problems, call your dentist first.</p></div>`;
+    }
+    const best = scored[0];
+    if (best && best.s >= 2.2) {
+      html += `<div class="ask-card"><h3>${esc(best.it.q)}</h3><p>${esc(best.it.a)}</p><p class="ask-src">From ${esc(best.it.kind.toLowerCase())}: <a class="link" href="${best.it.url}">${esc(best.it.title)}</a></p></div>`;
+      const seen = new Set([best.it.url]);
+      const more = scored.slice(1).filter((x) => x.s >= best.s * 0.6 && !seen.has(x.it.url) && seen.add(x.it.url)).slice(0, 3);
+      if (st.name) {
+        const slug = st.name.toLowerCase().replace(/ /g, '-');
+        if (!seen.has(`/data/states/${slug}/`)) more.unshift({ it: { q: '', a: '', url: `/data/states/${slug}/`, title: `Dental health data for ${st.name}`, kind: 'State data' }, s: 0 });
+      }
+      if (more.length) html += `<div class="ask-more"><span class="ask-src">Related:</span>${more.map((m) => `<a class="link" href="${m.it.url}">${esc(m.it.title)}</a>`).join('')}</div>`;
+    } else {
+      html += `<div class="ask-card"><h3>We do not have an answer to that question yet</h3><p>We can answer questions about dental visits, water fluoridation and tooth loss in any state. For advice about your own mouth, ask a dentist.</p><p class="ask-src"><a class="link" href="/data/">Open the Data Center</a> · <a class="link" href="/data/states/">Find your state</a></p></div>`;
+    }
+    out.innerHTML = html;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-ask]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const input = root.querySelector<HTMLInputElement>('input')!;
+    input.addEventListener('focus', () => load(), { once: true });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      answer(root, input.value);
+      const u = new URL(location.href);
+      if (u.pathname === '/ask/') { u.searchParams.set('q', input.value); history.replaceState(null, '', u); }
+    });
+    root.querySelectorAll<HTMLButtonElement>('.ask-chip').forEach((b) =>
+      b.addEventListener('click', () => { input.value = b.dataset.q!; answer(root, input.value); }),
+    );
+    const pq = new URLSearchParams(location.search).get('q');
+    if (pq && !input.value) input.value = pq;
+    if (input.value) answer(root, input.value);
+  });
+</script>

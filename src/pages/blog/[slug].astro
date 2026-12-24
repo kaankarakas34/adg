@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Article from '../../layouts/Article.astro';
+import { posts, minutes, type Post } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await posts();
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: Post };
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Article kind="blog" title={d.title} description={d.description} path={`/blog/${entry.id}/`} label={d.topic}
+  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} sources={d.sources} minutes={minutes(entry.body)}>
+  <Content />
+</Article>
