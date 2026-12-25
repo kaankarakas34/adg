@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import { METRICS } from '../../lib/states';
+import { SITE } from '../../lib/site';
 import { breadcrumbLd, articleLd } from '../../lib/schema';
 const crumbs = [{ href: '/data/', label: 'Data Center' }, { href: '/data/methodology/', label: 'Methodology' }];
 const updated = new Date('2026-12-15');
@@ -36,7 +37,7 @@ const updated = new Date('2026-12-15');
         <li><strong>Child dental visits</strong> come from the National Survey of Children’s Health for 2020–2021 combined.</li>
       </ul>
       <h2>How to cite</h2>
-      <p>American Dental Guide, “US state oral health indicators,” Data Center, americandentalguide.com/data/, compiled from CDC U.S. Chronic Disease Indicators and CDC 2022 Water Fluoridation Statistics. Our compiled table is free to reuse under the Creative Commons Attribution 4.0 license. Please also cite the original CDC source.</p>
+      <p>American Dental Guide, “US state oral health indicators,” Data Center, <a href="/data/">{`${SITE.url}/data/`}</a>, compiled from CDC U.S. Chronic Disease Indicators and CDC 2022 Water Fluoridation Statistics. Our compiled table is free to reuse under the Creative Commons Attribution 4.0 license. Please also cite the original CDC source.</p>
       <h2>Downloads</h2>
       <ul>
         <li><a href="/data/states.csv">states.csv</a>, one row per state</li>

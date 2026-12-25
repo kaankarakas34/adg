@@ -3,11 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Icon from '../../components/Icon.astro';
 import { posts } from '../../lib/content';
-import { fmtDate } from '../../lib/site';
+import { fmtDate, SITE } from '../../lib/site';
 import { breadcrumbLd } from '../../lib/schema';
 const all = await posts();
 const crumbs = [{ href: '/blog/', label: 'Blog' }];
-const blogLd = { '@type': 'Blog', name: 'American Dental Guide Blog', url: 'https://americandentalguide.com/blog/', blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `https://americandentalguide.com/blog/${p.id}/`, datePublished: p.data.published.toISOString() })) };
+const blogLd = { '@type': 'Blog', name: 'American Dental Guide Blog', url: `${SITE.url}/blog/`, blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.published.toISOString() })) };
 ---
 <Base title="Dental health news and data stories" description="Articles on US dental health data, coverage and costs from the American Dental Guide editorial team, built on CDC and federal sources." jsonld={all.length ? [breadcrumbLd(crumbs), blogLd] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
   <section class="wrap article-head" data-enter>

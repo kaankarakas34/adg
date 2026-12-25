@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Crumbs from '../components/Crumbs.astro';
 import { breadcrumbLd } from '../lib/schema';
+import { SITE } from '../lib/site';
 const crumbs = [{ href: '/about/', label: 'About' }];
-const aboutLd = { '@type': 'AboutPage', name: 'About American Dental Guide', url: 'https://americandentalguide.com/about/', about: { '@id': 'https://americandentalguide.com/#organization' } };
+const aboutLd = { '@type': 'AboutPage', name: 'About American Dental Guide', url: `${SITE.url}/about/`, about: { '@id': `${SITE.url}/#organization` } };
 ---
 <Base title="About American Dental Guide" description="American Dental Guide publishes state-by-state oral health data from CDC for people in the United States." jsonld={[breadcrumbLd(crumbs), aboutLd]}>
   <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">

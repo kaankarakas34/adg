@@ -1,6 +1,6 @@
 export const SITE = {
   name: 'American Dental Guide',
-  url: 'https://americandentalguide.com',
+  url: new URL(import.meta.env.SITE).origin,
   description:
     'State-by-state dental health data for the United States, built from CDC public datasets.',
   locale: 'en_US',

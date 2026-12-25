@@ -3,12 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import GuideCard from '../../components/GuideCard.astro';
 import { guides } from '../../lib/content';
-import { GUIDE_CATEGORIES } from '../../lib/site';
+import { GUIDE_CATEGORIES, SITE } from '../../lib/site';
 import { breadcrumbLd } from '../../lib/schema';
 const all = await guides();
 const icons = { 'Insurance and costs': 'shield', 'Finding care': 'search', Prevention: 'drop', Treatments: 'tooth', Emergencies: 'alert' } as const;
 const crumbs = [{ href: '/guides/', label: 'Guides' }];
-const itemList = { '@type': 'ItemList', name: 'Dental care guides', itemListElement: all.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `https://americandentalguide.com/guides/${g.id}/`, name: g.data.title })) };
+const itemList = { '@type': 'ItemList', name: 'Dental care guides', itemListElement: all.map((g, i) => ({ '@type': 'ItemList', position: i + 1, url: `${SITE.url}/guides/${g.id}/`, name: g.data.title })) };
 ---
 <Base title="Dental care guides for Americans" description="Dental care guides for people in the United States, with sources and update dates." jsonld={all.length ? [breadcrumbLd(crumbs), itemList] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
   <section class="wrap article-head" data-enter>

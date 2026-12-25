@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { SITE } from '../../lib/site';
 import { STATES, US, METRICS } from '../../lib/states';
 
 export const GET: APIRoute = () =>
@@ -7,7 +8,7 @@ export const GET: APIRoute = () =>
       {
         name: 'US state oral health indicators',
         publisher: 'American Dental Guide',
-        url: 'https://americandentalguide.com/data/',
+        url: `${SITE.url}/data/`,
         license: 'CC BY 4.0',
         metrics: METRICS.map(({ key, label, year, source, sourceUrl }) => ({ key, label, year, unit: 'percent', source, sourceUrl })),
         unitedStates: US,
