@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import Icon from '../../components/Icon.astro';
+import EditorialImage from '../../components/EditorialImage.astro';
 import { posts } from '../../lib/content';
 import { fmtDate, SITE } from '../../lib/site';
 import { breadcrumbLd } from '../../lib/schema';
@@ -22,7 +23,7 @@ const blogLd = { '@type': 'Blog', name: 'American Dental Guide Blog', url: `${SI
       {all.map((p) => (
         p.data.image ? (
           <a class="card card-photo" href={`/blog/${p.id}/`}>
-            <div class="ph"><img src={p.data.image} alt={p.data.imageAlt ?? ''} width="960" height="600" loading="lazy" data-source="stand-in" /></div>
+            <div class="ph"><EditorialImage src={p.data.image} alt={p.data.imageAlt ?? ''} /></div>
             <div class="body">
               <span class="tag">{p.data.topic} · <time datetime={p.data.published.toISOString()}>{fmtDate(p.data.published)}</time></span>
               <h2 style="font-size:1.35rem">{p.data.title}</h2>

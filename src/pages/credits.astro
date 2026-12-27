@@ -9,13 +9,13 @@ const crumbs = [{ href: '/credits/', label: 'Photo credits' }];
     <header class="article-head" data-enter>
       <Crumbs items={crumbs} />
       <h1>Photo credits</h1>
-      <p class="lede">Photographs on this site and their licenses.</p>
+      <p class="lede">Source and license for each editorial photograph. The files were resized and converted to WebP. Some layouts crop the images on screen.</p>
     </header>
     <ul class="check-list">
       {credits.map((c) => (
         <li style="grid-template-columns:96px 1fr;align-items:center">
           <img src={`/assets/img/${c.file}`} alt="" width="96" height="64" loading="lazy" style="width:96px;height:64px;object-fit:cover;border-radius:8px" />
-          <span><a class="link" href={c.page} rel="noopener" target="_blank">Photograph by {c.by}</a>, {c.source}, <a href={c.licenceUrl} rel="noopener license" target="_blank">{c.licence}</a></span>
+          <span><a class="link" href={c.page} rel="noopener" target="_blank">{c.title}</a> by {c.by}, via Wikimedia Commons. <a href={c.licenceUrl} rel="noopener license" target="_blank">{c.licence}</a></span>
         </li>
       ))}
     </ul>

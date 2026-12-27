@@ -1,0 +1,29 @@
+---
+import credits from '../data/photo-credits.json';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  position?: string;
+}
+
+const { src, alt, sizes, eager = false, position } = Astro.props;
+const photo = credits.find((credit) => src === `/assets/img/${credit.file}`);
+const thumbnail = sizes ? photo?.thumbnail : undefined;
+const srcset = thumbnail && photo
+  ? `/assets/img/${thumbnail.file} ${thumbnail.width}w, ${src} ${photo.width}w`
+  : undefined;
+---
+<img
+  src={thumbnail ? `/assets/img/${thumbnail.file}` : src}
+  srcset={srcset}
+  sizes={srcset ? sizes : undefined}
+  alt={alt}
+  width={thumbnail?.width ?? photo?.width}
+  height={thumbnail?.height ?? photo?.height}
+  loading={eager ? undefined : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={position ? `object-position:${position}` : undefined}
+/>

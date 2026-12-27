@@ -1,11 +1,12 @@
 ---
 import Icon from './Icon.astro';
+import EditorialImage from './EditorialImage.astro';
 interface Props { href: string; title: string; description: string; tag: string; image?: string; imageAlt?: string; icon?: 'shield' | 'search' | 'drop' | 'tooth' | 'alert' | 'book' | 'child' | 'dollar' }
 const { href, title, description, tag, image, imageAlt, icon = 'book' } = Astro.props;
 ---
 {image ? (
   <a class="card card-photo" href={href}>
-    <div class="ph"><img src={image.replace('-960', '-500')} srcset={`${image.replace('-960', '-500')} 500w, ${image} 960w`} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px" alt={imageAlt ?? ''} width="500" height="313" loading="lazy" data-source="stand-in" /></div>
+    <div class="ph"><EditorialImage src={image} alt={imageAlt ?? ''} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px" /></div>
     <div class="body">
       <span class="tag">{tag}</span>
       <h3>{title}</h3>

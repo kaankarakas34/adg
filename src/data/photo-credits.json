@@ -1,20 +1,77 @@
 [
- {
-  "id": "tap-water-glass",
-  "by": "Shixart1985",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:Person_fills_a_glass_with_water_at_a_kitchen_sink_closeup.jpg",
-  "source": "Wikimedia Commons, resized",
-  "file": "tap-water-glass-640.webp"
- },
- {
-  "id": "f8201528",
-  "by": "U.S. Navy",
-  "licence": "Public domain in the United States",
-  "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050427-N-9693B-004_Dental_Hygienist_Liza_Siwa_conducts_a_routine_cleaning.jpg",
-  "source": "Wikimedia Commons, resized",
-  "file": "photo-f8201528-960.webp"
- }
+  {
+    "id": "tap-water-glass",
+    "title": "Person fills a glass with water at a kitchen sink closeup",
+    "by": "Shixart1985",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Person_fills_a_glass_with_water_at_a_kitchen_sink_closeup.jpg",
+    "file": "tap-water-glass-640.webp",
+    "width": 640,
+    "height": 427
+  },
+  {
+    "id": "f8201528",
+    "title": "Dental Hygienist Liza Siwa conducts a routine cleaning",
+    "by": "U.S. Navy",
+    "licence": "Public domain in the United States",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:US_Navy_050427-N-9693B-004_Dental_Hygienist_Liza_Siwa_conducts_a_routine_cleaning.jpg",
+    "file": "photo-f8201528-960.webp",
+    "width": 960,
+    "height": 1200,
+    "thumbnail": {
+      "file": "photo-f8201528-500.webp",
+      "width": 500,
+      "height": 625
+    }
+  },
+  {
+    "id": "f137407235",
+    "title": "Full automatic Dental Chair in Kar Clinic",
+    "by": "AuliRaha",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Full_automatic_Dental_Chair_in_Kar_Clinic.jpg",
+    "file": "photo-f137407235-960.webp",
+    "width": 960,
+    "height": 720,
+    "thumbnail": {
+      "file": "photo-f137407235-500.webp",
+      "width": 500,
+      "height": 375
+    }
+  },
+  {
+    "id": "f22988118",
+    "title": "Toothbrushes for Children - 02",
+    "by": "Poulpy",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Toothbrushes_for_Children_-_02.jpg",
+    "file": "photo-f22988118-960.webp",
+    "width": 960,
+    "height": 1461,
+    "thumbnail": {
+      "file": "photo-f22988118-500.webp",
+      "width": 500,
+      "height": 761
+    }
+  },
+  {
+    "id": "f4733284",
+    "title": "Toothpasteonbrush",
+    "by": "Thegreenj",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Toothpasteonbrush.jpg",
+    "file": "photo-f4733284-960.webp",
+    "width": 960,
+    "height": 640,
+    "thumbnail": {
+      "file": "photo-f4733284-500.webp",
+      "width": 500,
+      "height": 333
+    }
+  }
 ]

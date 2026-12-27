@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import Crumbs from '../components/Crumbs.astro';
+import EditorialImage from '../components/EditorialImage.astro';
 import { breadcrumbLd, faqLd, articleLd } from '../lib/schema';
 import { fmtDate } from '../lib/site';
 
@@ -56,7 +57,7 @@ if (p.faqs.length) jsonld.push(faqLd(p.faqs));
 
     {p.image && (
       <div class="wrap" style="margin-bottom:clamp(32px,5vw,56px)">
-        <div class="article-figure"><img src={p.image} alt={p.imageAlt ?? ''} width="1280" height="549" fetchpriority="high" data-source="stand-in" style={`object-position:${p.imagePosition ?? "center"}`} /></div>
+        <div class="article-figure"><EditorialImage src={p.image} alt={p.imageAlt ?? ''} eager position={p.imagePosition} /></div>
       </div>
     )}
 
