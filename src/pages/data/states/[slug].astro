@@ -34,6 +34,7 @@ const hasAdultVisitStory = s.abbr === 'MS' && visitYear !== 2022 &&
   (await posts()).some(({ id }) => id === 'adult-dental-visits-by-state');
 const summary = `In ${visitYear}, ${fmtPct(s.adultDentalVisitPct)} of adults in ${the} visited a dentist in the past year, ${diff(s.adultDentalVisitPct, US.adultDentalVisitPct)} the US figure of ${fmtPct(US.adultDentalVisitPct)}. ${fmtPct(s.fluoridationPct)} of people on public water systems received fluoridated water in 2022.`;
 
+const description = `In ${visitYear}, ${fmtPct(s.adultDentalVisitPct)} of adults in ${the} reported a dental visit in the past year. Explore oral health data and sources.`;
 const faqs = stateFaqs(s);
 
 const idx = STATES.findIndex((x) => x.slug === s.slug);
@@ -45,7 +46,7 @@ const pageLd = {
   description: summary,
   url: new URL(path, SITE.url).href,
   isPartOf: { '@id': `${SITE.url}/data/#dataset` },
-  spatialCoverage: { '@type': 'State', name, address: { '@type': 'PostalAddress', addressRegion: s.abbr, addressCountry: 'US' } },
+  spatialCoverage: { '@type': 'Place', name, address: { '@type': 'PostalAddress', addressRegion: s.abbr, addressCountry: 'US' } },
   temporalCoverage: '2020/2022',
   license: DATA_LICENSE_URL,
   usageInfo: `${SITE.url}${DATA_USE_PATH}`,
@@ -54,7 +55,7 @@ const pageLd = {
   variableMeasured: METRICS.map((m) => ({ '@type': 'PropertyValue', name: m.label, value: s[m.key], unitText: 'percent' })),
 };
 ---
-<Base title={`Dental health data for ${name}`} description={summary.slice(0, 158).replace(/\s+\S*$/, '') + '.'} jsonld={[breadcrumbLd(crumbs), pageLd, faqLd(faqs)]}>
+<Base title={`Dental health data for ${name}`} description={description} jsonld={[breadcrumbLd(crumbs), pageLd, faqLd(faqs)]}>
   <section class="wrap article-head" data-enter>
     <Crumbs items={crumbs} />
     <p class="eyebrow">State profile · {s.abbr}</p>

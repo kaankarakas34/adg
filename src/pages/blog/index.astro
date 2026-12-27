@@ -9,11 +9,11 @@ const all = await posts();
 const crumbs = [{ href: '/blog/', label: 'Blog' }];
 const blogLd = { '@type': 'Blog', name: 'American Dental Guide Blog', url: `${SITE.url}/blog/`, blogPost: all.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${SITE.url}/blog/${p.id}/`, datePublished: p.data.published.toISOString() })) };
 ---
-<Base title="Dental health news and data stories" description="Articles on US dental health data, coverage and costs from the American Dental Guide editorial team, built on CDC and federal sources." jsonld={all.length ? [breadcrumbLd(crumbs), blogLd] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
+<Base title="Dental health news and data stories" description="Read data stories about dental health in the United States, including a state-by-state look at adult dental visits using CDC survey data." jsonld={all.length ? [breadcrumbLd(crumbs), blogLd] : [breadcrumbLd(crumbs)]} noindex={all.length === 0}>
   <section class="wrap article-head" data-enter>
     <Crumbs items={crumbs} />
     <h1>Dental health news and data stories</h1>
-    <p class="lede">{all.length ? 'What the latest federal data say about dental care in each state, and practical articles on costs and coverage.' : 'We have not published any articles yet. State dental health data is ready to use now.'}</p>
+    <p class="lede">{all.length ? 'Explore what CDC survey data reveal about dental health across the United States.' : 'We have not published any articles yet. State dental health data is ready to use now.'}</p>
     {all.length === 0 && <div class="hero-actions"><a class="btn btn-primary" href="/data/">Open the Data Center</a><a class="btn btn-secondary" href="/data/states/">Find your state</a></div>}
   </section>
   {all.length === 0 && <div style="height:clamp(64px,10vw,160px)"></div>}
