@@ -20,7 +20,22 @@ export interface Metric {
   sourceUrl: string;
 }
 
-const CDI_URL = 'https://data.cdc.gov/Chronic-Disease-Indicators/U-S-Chronic-Disease-Indicators/hksd-2xuw';
+export const DATA_USE_PATH = '/data/methodology/#data-licenses';
+export const DATA_LICENSE_URL = 'https://opendatacommons.org/licenses/odbl/1-0/';
+
+export const CDI_SOURCE = {
+  name: 'CDC, U.S. Chronic Disease Indicators',
+  url: 'https://data.cdc.gov/Chronic-Disease-Indicators/U-S-Chronic-Disease-Indicators/hksd-2xuw',
+  license: DATA_LICENSE_URL,
+};
+
+export const FLUORIDATION_SOURCE = {
+  name: 'CDC, 2022 Water Fluoridation Statistics',
+  url: 'https://www.cdc.gov/fluoridation/php/statistics/2022-water-fluoridation-statistics.html',
+  reusePolicy: 'https://www.cdc.gov/other/agencymaterials.html',
+};
+
+const CDI_URL = CDI_SOURCE.url;
 
 export const METRICS: Metric[] = [
   {
@@ -40,8 +55,8 @@ export const METRICS: Metric[] = [
     question: 'Share of the population served by community water systems that receives fluoridated water',
     year: '2022',
     higherIsBetter: true,
-    source: 'CDC, 2022 Water Fluoridation Statistics',
-    sourceUrl: 'https://www.cdc.gov/fluoridation/php/statistics/2022-water-fluoridation-statistics.html',
+    source: FLUORIDATION_SOURCE.name,
+    sourceUrl: FLUORIDATION_SOURCE.url,
   },
   {
     key: 'allTeethLost65PlusPct',

@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Crumbs from '../../../components/Crumbs.astro';
 import Icon from '../../../components/Icon.astro';
 import GuideCard from '../../../components/GuideCard.astro';
-import { STATES, METRICS, US, rankOf, fmtPct, fmtInt, type StateRow } from '../../../lib/states';
+import { DATA_LICENSE_URL, DATA_USE_PATH, STATES, METRICS, US, rankOf, fmtPct, fmtInt, type StateRow } from '../../../lib/states';
 import { breadcrumbLd, faqLd } from '../../../lib/schema';
 import { SITE } from '../../../lib/site';
 import { stateFaqs } from '../../../lib/answers';
@@ -45,7 +45,8 @@ const pageLd = {
   isPartOf: { '@id': `${SITE.url}/data/#dataset` },
   spatialCoverage: { '@type': 'State', name, address: { '@type': 'PostalAddress', addressRegion: s.abbr, addressCountry: 'US' } },
   temporalCoverage: '2020/2022',
-  license: 'https://creativecommons.org/licenses/by/4.0/',
+  license: DATA_LICENSE_URL,
+  usageInfo: `${SITE.url}${DATA_USE_PATH}`,
   isAccessibleForFree: true,
   creator: { '@id': `${SITE.url}/#organization` },
   variableMeasured: METRICS.map((m) => ({ '@type': 'PropertyValue', name: m.label, value: s[m.key], unitText: 'percent' })),
@@ -107,6 +108,7 @@ const pageLd = {
         <h3 style="font-size:1rem;margin-bottom:8px">Sources</h3>
         <ol>{[...new Map(METRICS.map((m) => [m.sourceUrl, m])).values()].map((m) => <li><a href={m.sourceUrl} rel="noopener" target="_blank">{m.source}</a></li>)}</ol>
       </div>
+      <p><a class="link" href={DATA_USE_PATH}>Data sources and reuse</a></p>
       <h2 style="font-size:1.25rem;margin-block:44px 14px">Compare nearby in the list</h2>
       <div class="pill-list" style="margin-bottom:clamp(56px,7vw,96px)">
         {neighbors.map((n) => <a class="pill" href={`/data/states/${n.slug}/`}>{n.state}</a>)}

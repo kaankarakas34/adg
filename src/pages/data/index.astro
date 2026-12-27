@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import TileMap from '../../components/TileMap.astro';
 import Icon from '../../components/Icon.astro';
-import { METRICS, STATES, US, sorted, fmtPct } from '../../lib/states';
+import { DATA_LICENSE_URL, DATA_USE_PATH, METRICS, STATES, US, sorted, fmtPct } from '../../lib/states';
 import { breadcrumbLd, faqLd } from '../../lib/schema';
 import { SITE } from '../../lib/site';
 import { DATA_FAQS } from '../../lib/answers';
@@ -19,7 +19,8 @@ const dataset = {
   description: 'State-level oral health indicators for the 50 US states and the District of Columbia: adult dental visits (2022), community water fluoridation (2022), complete tooth loss among adults 65+ (2022) and child dental visits (2020–2021), compiled from CDC public datasets.',
   url: `${SITE.url}/data/`,
   keywords: ['dental visits by state', 'water fluoridation by state', 'tooth loss', 'oral health', 'United States'],
-  license: 'https://creativecommons.org/licenses/by/4.0/',
+  license: DATA_LICENSE_URL,
+  usageInfo: `${SITE.url}${DATA_USE_PATH}`,
   isAccessibleForFree: true,
   creator: { '@id': `${SITE.url}/#organization` },
   spatialCoverage: { '@type': 'Place', name: 'United States' },
@@ -72,6 +73,7 @@ const payload = { metrics: METRICS, us: US, states: STATES.map((s) => ({ state: 
         <div>
           <h2 id="table-h">All states in one table</h2>
           <p class="muted">Select a column heading to sort. Values are percentages.</p>
+          <p class="muted"><a class="link" href={DATA_USE_PATH}>ODbL 1.0 and source credits</a></p>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <a class="btn btn-secondary btn-sm" href="/data/states.csv" download><Icon name="download" /> Download CSV</a>

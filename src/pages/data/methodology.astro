@@ -1,19 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { METRICS } from '../../lib/states';
+import { CDI_SOURCE, DATA_LICENSE_URL, FLUORIDATION_SOURCE, METRICS } from '../../lib/states';
 import { SITE } from '../../lib/site';
 import { breadcrumbLd, articleLd } from '../../lib/schema';
 const crumbs = [{ href: '/data/', label: 'Data Center' }, { href: '/data/methodology/', label: 'Methodology' }];
-const updated = new Date('2026-12-15');
+const published = new Date('2026-12-15');
+const updated = new Date('2026-12-27');
 ---
-<Base title="Data Center methodology and sources" description="How American Dental Guide compiles state oral health data from CDC: definitions, years, data notes and how to cite the dataset." jsonld={[breadcrumbLd(crumbs), articleLd({ title: 'Data Center methodology and sources', description: 'Definitions, sources and data notes for the American Dental Guide Data Center.', path: '/data/methodology/', published: updated, citations: METRICS.map((m) => ({ name: m.source, url: m.sourceUrl })) })]}>
+<Base title="Data Center methodology and sources" description="How American Dental Guide compiles state oral health data from CDC: definitions, years, data notes and how to cite the dataset." jsonld={[breadcrumbLd(crumbs), articleLd({ title: 'Data Center methodology and sources', description: 'Definitions, sources and data notes for the American Dental Guide Data Center.', path: '/data/methodology/', published, updated, citations: METRICS.map((m) => ({ name: m.source, url: m.sourceUrl })) })]}>
   <article class="narrow" style="padding-bottom:clamp(64px,8vw,104px)">
     <header class="article-head" data-enter>
       <Crumbs items={crumbs} />
       <h1>Data Center methodology and sources</h1>
       <p class="lede">Every number in the Data Center comes from a public US government dataset. We do not estimate, model or fill gaps.</p>
-      <div class="meta"><span>Last updated <time datetime={updated.toISOString()}>December 15, 2026</time></span></div>
+      <div class="meta"><span>Last updated <time datetime={updated.toISOString()}>December 27, 2026</time></span></div>
     </header>
     <div class="prose">
       <h2>Measures</h2>
@@ -30,17 +31,25 @@ const updated = new Date('2026-12-15');
         <li>Ranks run from 1 to 51 across the 50 states and the District of Columbia. Rank 1 is the best outcome: the highest rate for visits and fluoridation, the lowest rate for complete tooth loss.</li>
         <li>Map colors split the 51 values into five equal-count groups for the selected measure.</li>
       </ul>
-      <h2>Data notes</h2>
+      <h2 id="data-notes">Data notes</h2>
       <ul>
         <li><strong>Mississippi, adult dental visits.</strong> The 2022 value published in the CDC dataset for Mississippi is 9.4%, with a confidence interval of 8.2% to 10.7%. Every other state falls between 55.6% and 73.9%, and Mississippi’s 2020 value was 57.7%. We show the 2020 value, marked with its year, until CDC publishes a corrected figure.</li>
         <li><strong>Utah and Florida, fluoridation.</strong> Both states passed laws in 2025 ending community water fluoridation. The 2022 figures describe practice before those laws.</li>
         <li><strong>Child dental visits</strong> come from the National Survey of Children’s Health for 2020–2021 combined.</li>
       </ul>
       <h2>How to cite</h2>
-      <p>American Dental Guide, “US state oral health indicators,” Data Center, <a href="/data/">{`${SITE.url}/data/`}</a>, compiled from CDC U.S. Chronic Disease Indicators and CDC 2022 Water Fluoridation Statistics. Our compiled table is free to reuse under the Creative Commons Attribution 4.0 license. Please also cite the original CDC source.</p>
+      <p>American Dental Guide, “US state oral health indicators,” Data Center, <a href="/data/">americandentalguide.com/data/</a>. Credit American Dental Guide’s compilation and the original CDC sources when sharing the data.</p>
+      <h2 id="data-licenses">Data license and sources</h2>
+      <p>American Dental Guide distributes the combined US State Oral Health Indicators database in CSV and JSON under the <a href={DATA_LICENSE_URL}>Open Database License (ODbL) 1.0</a>. The <a href="/data/states.json">complete machine-readable JSON download</a> is available free of charge.</p>
+      <ul>
+        <li><a href={CDI_SOURCE.url} rel="noopener" target="_blank">{CDI_SOURCE.name}</a>. The CDC catalog distributes this source database under <a href={CDI_SOURCE.license}>ODbL 1.0</a>.</li>
+        <li><a href={FLUORIDATION_SOURCE.url} rel="noopener" target="_blank">{FLUORIDATION_SOURCE.name}</a>. Credit the original report and follow <a href={FLUORIDATION_SOURCE.reusePolicy} rel="noopener" target="_blank">CDC’s policy on reuse of agency materials</a>.</li>
+      </ul>
+      <p>American Dental Guide combined the sources by jurisdiction and used the 2020 CDC estimate for Mississippi adult dental visits. The <a href="#data-notes">data notes</a> explain the reporting choice.</p>
+      <p>Use of these data does not imply endorsement by CDC, ATSDR, HHS, or the United States Government.</p>
       <h2>Downloads</h2>
       <ul>
-        <li><a href="/data/states.csv">states.csv</a>, one row per state</li>
+        <li><a href="/data/states.csv">states.csv</a>, 51 rows for the states and DC, with <a href="/data/states.csv-metadata.json">CSV license and source metadata</a></li>
         <li><a href="/data/states.json">states.json</a>, with US totals and source details</li>
       </ul>
     </div>

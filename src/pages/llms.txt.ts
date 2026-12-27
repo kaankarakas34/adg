@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { guides, posts } from '../lib/content';
 import { SITE } from '../lib/site';
-import { STATES, US, METRICS } from '../lib/states';
+import { DATA_LICENSE_URL, DATA_USE_PATH, STATES, US, METRICS } from '../lib/states';
 
 export const GET: APIRoute = async () => {
   const g = await guides();
@@ -25,7 +25,8 @@ export const GET: APIRoute = async () => {
     '## Data Center',
     `- [US dental health data by state](${SITE.url}/data/): interactive map, rankings and table`,
     `- [Methodology and sources](${SITE.url}/data/methodology/)`,
-    `- [CSV download](${SITE.url}/data/states.csv) and [JSON download](${SITE.url}/data/states.json), license CC BY 4.0`,
+    `- [CSV download](${SITE.url}/data/states.csv), [CSV license and source metadata](${SITE.url}/data/states.csv-metadata.json) and [complete JSON download](${SITE.url}/data/states.json)`,
+    `- Database license: [ODbL 1.0](${DATA_LICENSE_URL}). [Data sources and reuse](${SITE.url}${DATA_USE_PATH}).`,
     '',
     '## State profiles',
     ...STATES.map((s) => `- [${s.state}](${SITE.url}/data/states/${s.slug}/)`),
