@@ -125,10 +125,12 @@ const payload = { metrics: METRICS, us: US, states: STATES.map((s) => ({ state: 
     const data = JSON.parse(document.getElementById('dc-data')!.textContent!) as { metrics: M[]; us: Record<string, number>; states: Record<string, any>[] };
     const pct = (v: number) => `${v.toFixed(1)}%`;
     const map = document.getElementById('dc-map')!;
+    const mapTiles = map.querySelector('[data-map-tiles]')!;
     const list = document.querySelector<HTMLOListElement>('[data-rank-list]')!;
 
     function setMetric(key: string, push = true) {
       const m = data.metrics.find((x) => x.key === key) ?? data.metrics[0];
+      mapTiles.setAttribute('aria-label', `${m.label}, ${m.year}, by state`);
       document.querySelectorAll<HTMLButtonElement>('[data-metric-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.metricBtn === m.key)));
       const vals = data.states.map((s) => s[m.key] as number).sort((a, b) => a - b);
       const cuts = [1, 2, 3, 4].map((i) => vals[Math.floor((vals.length * i) / 5)]);

@@ -6,12 +6,12 @@ const m = metric(metricKey);
 const shade = shadeFor(metricKey);
 ---
 <figure class="tilemap" id={id} data-metric={metricKey} style="margin:0">
-  <div class="tilemap-grid" role="list" aria-label={`${m.label}, ${m.year}, by state`}>
+  <div class="tilemap-grid" data-map-tiles role="group" aria-label={`${m.label}, ${m.year}, by state`}>
     {STATES.map((s) => {
       const [r, c] = GRID[s.abbr];
       const v = s[metricKey] as number;
       return (
-        <a role="listitem" class="tile" href={`/data/states/${s.slug}/`} data-abbr={s.abbr}
+        <a class="tile" href={`/data/states/${s.slug}/`} data-abbr={s.abbr}
            data-q={shade(v)} style={`grid-row:${r + 1};grid-column:${c + 1}`}
            title={`${s.state}: ${fmtPct(v)}`} aria-label={`${s.state}: ${fmtPct(v)}`}>
           {s.abbr}{showValues && <small>{v.toFixed(0)}</small>}
