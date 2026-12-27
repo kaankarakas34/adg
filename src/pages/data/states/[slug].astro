@@ -7,7 +7,7 @@ import { DATA_LICENSE_URL, DATA_USE_PATH, STATES, METRICS, US, rankOf, fmtPct, f
 import { breadcrumbLd, faqLd } from '../../../lib/schema';
 import { SITE } from '../../../lib/site';
 import { stateFaqs } from '../../../lib/answers';
-import { guides } from '../../../lib/content';
+import { guides, posts } from '../../../lib/content';
 
 export function getStaticPaths() {
   return STATES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -30,6 +30,8 @@ const diff = (a: number, b: number) => {
   return `${Math.abs(d).toFixed(1)} points ${d > 0 ? 'above' : 'below'}`;
 };
 const visitYear = s.adultDentalVisitYear;
+const hasAdultVisitStory = s.abbr === 'MS' && visitYear !== 2022 &&
+  (await posts()).some(({ id }) => id === 'adult-dental-visits-by-state');
 const summary = `In ${visitYear}, ${fmtPct(s.adultDentalVisitPct)} of adults in ${the} visited a dentist in the past year, ${diff(s.adultDentalVisitPct, US.adultDentalVisitPct)} the US figure of ${fmtPct(US.adultDentalVisitPct)}. ${fmtPct(s.fluoridationPct)} of people on public water systems received fluoridated water in 2022.`;
 
 const faqs = stateFaqs(s);
@@ -79,7 +81,10 @@ const pageLd = {
       })}
     </div>
     <p class="muted" style="font-size:0.9rem;margin-top:16px">The red mark on each bar shows the US figure. Fluoridation counts {fmtInt(s.fluoridatedPopulation)} of {fmtInt(s.cwsPopulation)} people on community water systems in {the}.
-      {visitYear !== 2022 && ' The adult dental visit figure is from 2020, because the published 2022 value is far outside every other state. See the methodology.'}
+      {visitYear !== 2022 && <>
+        {' '}The adult dental visit estimate is from {visitYear}. See the <a class="link" href="/data/methodology/#data-notes">data notes</a>
+        {hasAdultVisitStory && <> or <a class="link" href="/blog/adult-dental-visits-by-state/#why-mississippi-is-shown-separately">compare Mississippi’s 2020 and 2022 estimates</a></>}.
+      </>}
       {s.abbr === 'UT' && ' Utah passed a law in 2025 ending community water fluoridation, after this data was collected.'}
       {s.abbr === 'FL' && ' Florida passed a law in 2025 ending community water fluoridation, after this data was collected.'}
     </p>
@@ -112,7 +117,7 @@ const pageLd = {
       <h2 style="font-size:1.25rem;margin-block:44px 14px">Compare nearby in the list</h2>
       <div class="pill-list" style="margin-bottom:clamp(56px,7vw,96px)">
         {neighbors.map((n) => <a class="pill" href={`/data/states/${n.slug}/`}>{n.state}</a>)}
-        <a class="pill" href="/data/">All states <Icon name="arrow" class="pill-ic" /></a>
+        <a class="pill" href="/data/states/">All state profiles <Icon name="arrow" class="pill-ic" /></a>
       </div>
     </div>
   </section>
