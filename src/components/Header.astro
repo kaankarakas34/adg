@@ -19,11 +19,32 @@ const path = Astro.url.pathname;
 <script>
   const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
   const nav = document.getElementById('site-nav');
-  btn?.addEventListener('click', () => {
-    const open = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    nav?.classList.toggle('open', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
+  if (btn && nav) {
+    const mobile = window.matchMedia('(max-width: 860px)');
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    btn.addEventListener('click', () => setOpen(!isOpen()));
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      event.preventDefault();
+      setOpen(false);
+      btn.focus({ preventScroll: true });
+    });
+
+    document.addEventListener('focusin', (event) => {
+      const target = event.target;
+      if (isOpen() && target instanceof Node && target !== btn && !nav.contains(target)) setOpen(false);
+    });
+
+    mobile.addEventListener('change', (event) => {
+      if (!event.matches && isOpen()) setOpen(false);
+    });
+  }
 </script>
