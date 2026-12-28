@@ -14,7 +14,7 @@ const d = entry.data;
 const related = all.filter((g) => g.id !== entry.id).sort((a, b) => Number(b.data.category === d.category) - Number(a.data.category === d.category)).slice(0, 3);
 ---
 <Article kind="guide" title={d.title} description={d.description} path={`/guides/${entry.id}/`} label={d.category}
-  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} sources={d.sources} minutes={minutes(entry.body)}>
+  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} subjects={d.subjects} sources={d.sources} minutes={minutes(entry.body)}>
   <Content />
   <section slot="after" class="section-tight section-surface" aria-labelledby="rel-h">
     <div class="wrap">

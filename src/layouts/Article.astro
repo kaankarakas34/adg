@@ -17,7 +17,8 @@ interface Props {
   imageAlt?: string;
   imagePosition?: string;
   takeaways: string[];
-  faqs: { q: string; a: string }[];
+  faqs: { q: string; a: string; source?: string }[];
+  subjects: { name: string; url: string }[];
   sources: { name: string; url: string }[];
   minutes: number;
 }
@@ -34,7 +35,7 @@ const jsonld: object[] = [
     image: p.image,
     published: p.published,
     updated: p.updated,
-    about: p.label,
+    about: p.subjects.length ? p.subjects : p.label,
     citations: p.sources,
   }),
 ];
@@ -75,12 +76,16 @@ if (p.faqs.length) jsonld.push(faqLd(p.faqs));
         <section style="margin-top:56px" aria-labelledby="faq-h">
           <h2 id="faq-h" style="font-size:1.6rem;margin-bottom:18px">Common questions</h2>
           <div class="faq">
-            {p.faqs.map((f) => (
-              <details>
-                <summary>{f.q}</summary>
-                <p class="a">{f.a}</p>
-              </details>
-            ))}
+            {p.faqs.map((f) => {
+              const source = p.sources.find((entry) => entry.url === f.source);
+              return (
+                <details>
+                  <summary>{f.q}</summary>
+                  <p class="a">{f.a}</p>
+                  {source && <p class="faq-source"><a class="link" href={source.url}>{source.name}</a></p>}
+                </details>
+              );
+            })}
           </div>
         </section>
       )}
@@ -97,3 +102,7 @@ if (p.faqs.length) jsonld.push(faqLd(p.faqs));
     <slot name="after" />
   </article>
 </Base>
+
+<style>
+  .faq-source { margin: 0 22px 20px; font-size: 0.9rem; }
+</style>

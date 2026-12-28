@@ -32,7 +32,7 @@ export function articleLd(opts: {
   image?: string;
   published: Date;
   updated?: Date;
-  about?: string;
+  about?: string | { name: string; url: string }[];
   citations?: { name: string; url: string }[];
 }) {
   const url = new URL(opts.path, SITE.url).href;
@@ -49,7 +49,7 @@ export function articleLd(opts: {
     dateModified: (opts.updated ?? opts.published).toISOString(),
     author: { '@type': 'Organization', name: SITE.editor, url: `${SITE.url}/about/` },
     publisher: { '@id': `${SITE.url}/#organization` },
-    about: opts.about,
+    about: Array.isArray(opts.about) ? opts.about.map((subject) => ({ '@type': 'Thing', ...subject })) : opts.about,
     spatialCoverage: { '@type': 'Country', name: 'United States' },
     citation: opts.citations?.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })),
   };

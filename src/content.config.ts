@@ -10,7 +10,8 @@ const shared = {
   imageAlt: z.string().optional(),
   imagePosition: z.string().default('center'),
   takeaways: z.array(z.string()).min(2),
-  faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+  faqs: z.array(z.object({ q: z.string(), a: z.string(), source: z.string().url().optional() })).default([]),
+  subjects: z.array(z.object({ name: z.string(), url: z.string().url() })).default([]),
   sources: z.array(z.object({ name: z.string(), url: z.string().url() })).min(1),
 };
 

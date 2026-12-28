@@ -12,6 +12,6 @@ const { Content } = await render(entry);
 const d = entry.data;
 ---
 <Article kind="blog" title={d.title} description={d.description} path={`/blog/${entry.id}/`} label={d.topic}
-  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} sources={d.sources} minutes={minutes(entry.body)}>
+  published={d.published} updated={d.updated} image={d.image} imageAlt={d.imageAlt} imagePosition={d.imagePosition} takeaways={d.takeaways} faqs={d.faqs} subjects={d.subjects} sources={d.sources} minutes={minutes(entry.body)}>
   <Content />
 </Article>
